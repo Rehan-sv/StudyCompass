@@ -20,12 +20,12 @@
     "esbuild": "0.28.2",
     "three": "0.187.0"
   },
-  "homepage": "https://rehan-sv.github.io/studycompass/",
+  "homepage": "https://rehan-sv.github.io/StudyCompass/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Rehan-sv/studycompass.git"
+    "url": "git+https://github.com/Rehan-sv/StudyCompass.git"
   },
   "bugs": {
-    "url": "https://github.com/Rehan-sv/studycompass/issues"
+    "url": "https://github.com/Rehan-sv/StudyCompass/issues"
   }
 }

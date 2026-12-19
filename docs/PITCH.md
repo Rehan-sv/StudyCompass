@@ -3,7 +3,7 @@
 > **Learn anything. Prove it.**
 > Tell StudyCompass what you need to learn. It jumps to the exact minute of a vetted lecture and the exact page of the official book, teaches it with live visuals, checks that you got it, and remembers what works for you.
 
-[Live demo](https://rehan-sv.github.io/studycompass/) · [Product demo](https://rehan-sv.github.io/studycompass/StudyCompass-prototype.html) · [Product spec](PRODUCT-SPEC.md) · [Roadmap](ROADMAP.md) · [3-minute demo script](DEMO-SCRIPT.md)
+[Live demo](https://rehan-sv.github.io/StudyCompass/) · [Product demo](https://rehan-sv.github.io/StudyCompass/StudyCompass-prototype.html) · [Product spec](PRODUCT-SPEC.md) · [Roadmap](ROADMAP.md) · [3-minute demo script](DEMO-SCRIPT.md)
 
 ---
 

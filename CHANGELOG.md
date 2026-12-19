@@ -22,4 +22,4 @@ The first public version: the full StudyCompass front end, live.
 - Accounts are stored only in the browser.
 - Only JavaScript runs in the Code playground.
 
-[0.1.0]: https://github.com/Rehan-sv/studycompass/releases/tag/v0.1.0
+[0.1.0]: https://github.com/Rehan-sv/StudyCompass/releases/tag/v0.1.0
