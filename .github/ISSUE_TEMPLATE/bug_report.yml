@@ -1,0 +1,35 @@
+name: Bug report
+description: Something on the site is broken or looks wrong.
+labels: [bug]
+body:
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options:
+        - Cover
+        - Login and sign up
+        - App (Home, Topic navigator, Learning studio, Code playground, Challenges, Profile, Settings, Help)
+        - Product demo
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome 158 on Windows 11, Safari on iPhone 16
+    validations:
+      required: true
+  - type: textarea
+    id: shots
+    attributes:
+      label: Screenshots or screen recording
+      description: Drag files here. Open the browser console (F12) and paste any red errors too.

@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+out/
+
+# Environment files: never commit keys
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Deploy tools
+.vercel/
+.netlify/
+.wrangler/

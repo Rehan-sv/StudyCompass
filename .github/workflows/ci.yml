@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build and check the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Rebuild the cover and login from source
+        run: npm run build:cover
+
+      - name: Built pages match the source
+        run: |
+          if ! git diff --quiet -- public; then
+            echo "::error::public/ is out of date. Run 'npm run build:cover' and commit the result."
+            git diff --stat -- public
+            exit 1
+          fi
+
+      - name: Check pages and links
+        run: npm run check
+
+      - name: Build the deployable site
+        run: npm run build
+        env:
+          SITE_URL: https://example.com
+
+      - name: Check the deployable site
+        run: npm run check:dist
+        env:
+          SITE_URL: https://example.com

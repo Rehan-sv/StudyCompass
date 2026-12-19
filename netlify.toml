@@ -1,0 +1,8 @@
+# Netlify reads this file automatically. Rewrites and headers live in public/_redirects and public/_headers,
+# which Cloudflare Pages reads too.
+[build]
+  command = "node scripts/build-site.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

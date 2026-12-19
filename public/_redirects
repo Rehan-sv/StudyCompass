@@ -1,0 +1,5 @@
+# Short links (Netlify and Cloudflare Pages). Vercel uses vercel.json.
+/login   /StudyCompass-login.html         200
+/app     /StudyCompass-app.html           200
+/demo    /StudyCompass-prototype.html     200
+/cover   /StudyCompass-cover-scroll.html  200

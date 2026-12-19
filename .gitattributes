@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+# The two bundled pages are build output: hide them from diffs and language stats.
+public/StudyCompass-cover-scroll.html linguist-generated=true -diff
+public/StudyCompass-login.html linguist-generated=true -diff

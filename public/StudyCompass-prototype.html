@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyCompass — interactive product demo</title>
+<meta name="description" content="Try the StudyCompass product demo: jump to a verified lecture moment, chat with a live tutor, predict and watch animated data-structure visuals, and see your forgetting forecast." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="canonical" href="__SITE_URL__/StudyCompass-prototype.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="StudyCompass" />
+<meta property="og:title" content="StudyCompass — interactive product demo" />
+<meta property="og:description" content="Try the StudyCompass product demo: jump to a verified lecture moment, chat with a live tutor, predict and watch animated data-structure visuals, and see your forgetting forecast." />
+<meta property="og:url" content="__SITE_URL__/StudyCompass-prototype.html" />
+<meta property="og:image" content="__SITE_URL__/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="StudyCompass: find the exact lecture moment, learn it with live visuals, prove you got it." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="StudyCompass — interactive product demo" />
+<meta name="twitter:description" content="Try the StudyCompass product demo: jump to a verified lecture moment, chat with a live tutor, predict and watch animated data-structure visuals, and see your forgetting forecast." />
+<meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0c11);--bg2:light-dark(#f4f4f1,#12131a);--card:light-dark(#ffffff,#171821);
+--ink:light-dark(#0e0f15,#f1f2f6);--mute:light-dark(#555866,#a6a9b8);--line:light-dark(#e2e2dc,#282a36);
+--blue:light-dark(#2b2ff5,#8a8dff);--band:light-dark(#2b2ff5,#1c1fb0);--bsoft:light-dark(#ecebff,#1c1e3b);
+--lime:#d4ff3a;--lk:#0e0f15;--good:light-dark(#0a7a3d,#58d993);--bad:light-dark(#c4262e,#ff8086);--warn:light-dark(#a84300,#ffa366);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);
+--r:18px;--hd:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+--sh:0 1px 2px rgb(0 0 0/.06),0 8px 24px -12px rgb(0 0 0/.18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+[tabindex="-1"]:focus{outline:none}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700}h2{font-size:clamp(22px,2.4vw,30px);font-weight:600}h3{font-size:18px;font-weight:600}
+p{margin:0}a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.band :focus-visible,.dark :focus-visible{outline-color:var(--lime)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:var(--lime);color:var(--lk);padding:10px 14px;border-radius:10px;font-weight:600}
+.skip:focus{top:12px}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* shell */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px max(16px,2vw);background:var(--bg);border-bottom:1px solid var(--line);height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px var(--hd);text-decoration:none;color:var(--ink);flex:none}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--band);color:#fff}
+.logo b svg{width:22px;height:22px}
+.cmd{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--mute);text-align:left}
+.cmd span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+kbd{font:500 13px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--card);color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}
+.pill.fire svg{color:#f05a1a}
+.tb{display:flex;gap:8px;align-items:center;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-weight:600;background:var(--blue);color:#fff;text-decoration:none;white-space:nowrap;transition:transform .15s,background .2s}
+:root .btn{color:light-dark(#fff,#0b0c11)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0)}
+.btn.lime{background:var(--lime);color:var(--lk)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--bg2)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ib:hover{background:var(--bg2)}
+.ib[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0b0c11);border-color:transparent}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 64px)}
+.rail{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);display:flex;flex-direction:column;gap:4px;padding:16px 12px;border-right:1px solid var(--line)}
+.rail a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:600;position:relative}
+.rail a:hover{background:var(--bg2);color:var(--ink)}
+.rail a[aria-current=page]{background:var(--bsoft);color:var(--blue)}
+.rail a[aria-current=page]::after{content:"";position:absolute;right:10px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.rail .sp{flex:1}
+.rail .mini{font-size:13px;color:var(--mute);padding:10px 14px;line-height:1.4}
+main{padding:0 0 80px;min-width:0}
+.view{animation:vin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(16px,3vw)}
+.band{background:var(--band);color:#fff}
+.band .mute{color:#d9dbff}
+.mute{color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.band .note{color:#cfd1ff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.grid{display:grid;gap:16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500;color:var(--ink)}
+button.chip:hover{border-color:var(--blue);color:var(--blue)}
+.band .chip{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.28);color:#fff}
+.band button.chip:hover{background:var(--lime);color:var(--lk);border-color:var(--lime)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.tag svg{width:14px;height:14px}
+.t-rev{background:var(--lime);color:var(--lk)}
+.t-ch{background:var(--bsoft);color:var(--blue)}
+.t-ai{border:1px solid var(--blue);color:var(--blue)}
+.t-no{border:1px dashed var(--mute);color:var(--mute)}
+.t-gen{background:var(--bg2);color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:600;display:flex;gap:12px;align-items:center;box-shadow:var(--sh);animation:vin .3s}
+.toast button{background:none;border:0;color:var(--lime);font-weight:700;min-height:32px}
+
+/* bottom nav (mobile) */
+.bnav{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .rail{display:none}
+ .bnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px max(4px,env(safe-area-inset-bottom))}
+ .bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600}
+ .bnav a[aria-current=page]{color:var(--blue);background:var(--bsoft)}
+ .cmd span,.cmd kbd{display:none}.cmd{flex:0 0 44px;width:44px;padding:0;justify-content:center;margin-inline:auto 0}
+ .hide-m{display:none!important}
+ main{padding-bottom:96px}
+}
+@media(max-width:480px){.logo span{display:none}.top{gap:8px}}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero h1{max-width:13ch}
+.hero .lead{font-size:18px;color:#e4e5ff;margin-top:14px;max-width:46ch}
+.ask{margin-top:26px;display:flex;align-items:center;gap:6px;background:#fff;color:#0e0f15;border-radius:18px;padding:6px 6px 6px 18px;box-shadow:0 18px 40px -16px rgb(0 0 0/.45)}
+.ask input{flex:1;border:0;outline:0;background:transparent;font-size:18px;height:52px;color:#0e0f15}
+.ask input::placeholder{color:#62657a}
+.ask .ib{border:0;background:#f0f0ff;color:#2b2ff5}
+.ask .go{background:#2b2ff5;color:#fff;border:0}
+.ask:focus-within{box-shadow:0 0 0 4px var(--lime),0 18px 40px -16px rgb(0 0 0/.45)}
+.sugs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.compass{width:100%;max-width:440px;margin-inline:auto;aspect-ratio:1;display:block}
+.compass text{font:600 13px Inter,sans-serif;fill:#fff}
+.needle{transition:transform 1.1s cubic-bezier(.3,1.6,.4,1);transform-origin:220px 220px}
+.cgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.c4{grid-column:span 4}.c8{grid-column:span 8}.c6{grid-column:span 6}.c5{grid-column:span 5}.c7{grid-column:span 7}.c12{grid-column:span 12}
+@media(max-width:1100px){.c4{grid-column:span 6}.c8,.c7,.c5{grid-column:span 12}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.compass{max-width:300px}.c4,.c6{grid-column:span 12}}
+.kpi{font:700 40px/1 var(--hd)}
+.week{display:flex;gap:6px;margin-top:12px}
+.week span{flex:1;display:grid;place-items:center;height:36px;border-radius:10px;background:var(--bg2);font-size:13px;font-weight:600;color:var(--mute)}
+.week span.on{background:var(--lime);color:var(--lk)}
+.week span.today{outline:2px solid var(--blue)}
+.loop{display:flex;gap:8px;flex-wrap:wrap;counter-reset:l}
+.loop div{flex:1 1 140px;padding:14px;border-radius:14px;background:var(--bg2);position:relative}
+.loop div b{display:block;font-family:var(--hd);font-size:17px}
+.loop div span{font-size:14px;color:var(--mute)}
+.loop div.done{background:var(--bsoft)}
+.loop div.done b::after{content:" ✓";color:var(--blue)}
+.cardh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cardh h3{display:flex;gap:8px;align-items:center}
+
+/* navigator */
+.qbox{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 16px}
+.qbox input{flex:1;border:0;outline:0;background:none;height:48px;font-size:17px}
+.qbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--bsoft)}
+.parse{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px;min-height:36px}
+.parse .chip{animation:pop .4s cubic-bezier(.3,1.5,.5,1) backwards}
+.parse .chip b{color:var(--mute);font-weight:500}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.results{display:grid;gap:14px;margin-top:14px}
+.src{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);animation:vin .5s backwards;transition:border-color .2s,transform .2s}
+.src:hover{border-color:var(--blue);transform:translateY(-2px)}
+.src.top1{border:2px solid var(--blue)}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#15163a}
+.thumb svg{width:100%;height:100%;display:block}
+.thumb .ts{position:absolute;right:8px;bottom:8px;background:var(--lime);color:var(--lk);font:700 13px var(--mono);padding:2px 7px;border-radius:6px}
+.src h3{font-size:18px;margin-bottom:4px}
+.src .why{margin-top:8px;font-size:15px}
+.src .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);margin-top:6px}
+.verifying{color:var(--mute);font-size:14px;display:flex;gap:8px;align-items:center}
+.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.shim{height:120px;border-radius:var(--r);background:linear-gradient(90deg,var(--bg2) 0%,var(--card) 50%,var(--bg2) 100%);background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(max-width:760px){.src{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.src>div:last-child{grid-column:1/-1}.src [data-open]{width:100%}.src h3{font-size:16px}}
+@media(max-width:600px){.stage svg.viz{min-width:540px}.mapw svg{min-width:620px}html{scroll-padding-bottom:96px}}
+.mapw{overflow-x:auto}
+.empty{padding:28px;border-radius:var(--r);border:1px dashed var(--line);background:var(--bg2)}
+
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+@media(max-width:1100px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.player{border-radius:var(--r);overflow:hidden;background:#0d0e2b;color:#fff;box-shadow:var(--sh)}
+.screen{position:relative;aspect-ratio:16/9;background:#14154a}
+.screen svg{display:block;width:100%;height:100%}
+.cap{background:#07081f;padding:9px 16px;font-size:15px;min-height:42px;border-bottom:1px solid rgb(255 255 255/.08)}
+.pctl{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pctl .ib{background:transparent;border-color:rgb(255 255 255/.25);color:#fff}
+.tl{position:relative;flex:1;height:30px;cursor:pointer}
+.tl .trk{position:absolute;left:0;right:0;top:13px;height:4px;background:rgb(255 255 255/.22);border-radius:4px}
+.tl .seg{position:absolute;top:10px;height:10px;background:var(--lime);border-radius:4px;opacity:.9}
+.tl .pos{position:absolute;top:13px;left:0;height:4px;background:#fff;border-radius:4px}
+.tl .knob{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgb(0 0 0/.3)}
+.tl .chm{position:absolute;top:8px;width:2px;height:14px;background:rgb(255 255 255/.55)}
+.time{font:500 14px var(--mono);white-space:nowrap}
+.pinfo{padding:4px 16px 16px;display:grid;gap:8px}
+.pinfo .note{color:#c5c7ee}
+.right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chat{display:flex;flex-direction:column;height:min(720px,calc(100vh - 120px));min-height:520px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);overflow:hidden}
+.chath{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.live.on{color:var(--good)}.live.on i{background:var(--good);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px transparent}0%{box-shadow:0 0 0 0 rgb(88 217 147/.6)}}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.m{max-width:92%;animation:vin .3s}
+.m.u{align-self:flex-end;background:var(--blue);color:light-dark(#fff,#0b0c11);padding:10px 14px;border-radius:16px 16px 4px 16px}
+.m.a{align-self:flex-start}
+.m.a .bub{background:var(--bg2);padding:12px 14px;border-radius:16px 16px 16px 4px}
+.bub p+p,.bub ul{margin-top:8px}.bub ul{padding-left:20px;margin-bottom:0}
+.bub code{font:500 14px var(--mono);background:var(--card);padding:1px 5px;border-radius:5px}
+.cite{display:inline-flex;align-items:center;gap:3px;font:700 12.5px var(--mono);padding:1px 6px;margin:0 2px;border-radius:6px;background:var(--lime);color:var(--lk);border:0;vertical-align:1px;min-height:0}
+.cite.g{background:var(--card);color:var(--mute);border:1px solid var(--line);font-family:Inter,sans-serif;font-weight:600}
+.mact{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.mact button{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:600;color:var(--mute)}
+.mact button:hover{color:var(--ink)}
+.mact svg{width:16px;height:16px}
+.removed{font-size:13px;color:var(--warn);margin-top:6px}
+.typing{display:inline-flex;gap:4px;padding:6px 2px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25;transform:translateY(-3px)}}
+.qchips{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 0;scrollbar-width:none}
+.qchips .chip{flex:none;font-size:13.5px;min-height:34px}
+.cin{display:flex;gap:8px;padding:10px 12px 12px;align-items:flex-end}
+.cin textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--bg);font-size:16px;min-height:46px;max-height:140px;outline:0}
+.cin textarea:focus{border-color:var(--blue)}
+.cin .ib.rec{background:var(--bad);color:#fff;border-color:transparent;animation:pulse 1.2s infinite}
+
+/* sandbox */
+.tabs{display:flex;gap:6px;padding:4px;background:var(--bg2);border-radius:14px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{min-height:40px;padding:0 16px;border-radius:10px;border:0;background:transparent;font-weight:600;color:var(--mute);white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.sbx{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:16px;align-items:start}
+@media(max-width:1000px){.sbx{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:var(--sh)}
+.vwrap{overflow-x:auto}
+.stage svg.viz{display:block;width:100%;height:auto;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.viz .nd rect{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.viz .nd text{font:700 18px var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.viz .nd.new rect{fill:var(--blue);stroke:var(--blue)}.viz .nd.new text{fill:light-dark(#fff,#0b0c11)}
+.viz .nd.cur rect{fill:var(--lime);stroke:#0e0f15}.viz .nd.cur text{fill:#0e0f15}
+.viz .nd.hit rect{fill:#ffb27a;stroke:#0e0f15}.viz .nd.hit text{fill:#0e0f15}
+.viz .nd.vis rect{stroke:var(--blue);stroke-width:3}
+.viz .nd.gone rect{stroke-dasharray:5 5;stroke:var(--mute)}.viz .nd.gone text{fill:var(--mute)}
+.viz .ed{stroke:var(--ink);stroke-width:2.2;fill:none}
+.viz .ed.hot{stroke:var(--blue);stroke-width:3}
+.viz .ed.bad{stroke:var(--bad);stroke-dasharray:6 5}
+.viz .ptr{font:600 14px Inter,sans-serif;fill:var(--blue);text-anchor:middle}
+.viz .nul{font:600 14px var(--mono);fill:var(--mute)}
+.scap{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;min-height:72px}
+.scap .n{flex:none;font:700 14px var(--mono);background:var(--bg2);border-radius:8px;padding:4px 8px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg2)}
+.ctl .sep{flex:1}
+.ctl select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+.scrub{flex:1 1 160px;accent-color:var(--blue);height:44px}
+.side{display:grid;gap:16px;align-content:start}
+.code{font:500 14.5px/1.7 var(--mono);background:#0e0f24;color:#e7e8ff;border-radius:14px;padding:12px 0;overflow-x:auto}
+.code div{padding:0 14px;white-space:pre;border-left:3px solid transparent;transition:background .25s}
+.code div.on{background:rgb(212 255 58/.16);border-left-color:var(--lime)}
+.code .k{color:#9fa3ff}
+.fld{display:grid;gap:6px}
+.fld label{font-size:14px;font-weight:600}
+.fld input,.fld select,.fld textarea{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
+.fld textarea{height:auto;padding:12px;line-height:1.5}
+.predict{margin:0 12px 12px;background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:16px;box-shadow:0 20px 50px -20px rgb(0 0 0/.5);animation:vin .3s}
+.predict h3{margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--good);background:light-dark(#e6f6ec,#123222)}
+.opt.no{border-color:var(--bad);background:light-dark(#fdeaea,#3a1517)}
+.opt .l{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg2);font:700 13px var(--mono)}
+.fb{margin-top:10px;font-size:15px}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+
+/* check */
+.qwrap{max-width:760px;margin:0 auto}
+.dots{display:flex;gap:6px;margin-bottom:18px}
+.dots i{flex:1;height:6px;border-radius:9px;background:var(--bg2);transition:background .3s}
+.dots i.on{background:var(--blue)}.dots i.ok{background:var(--good)}.dots i.no{background:var(--bad)}
+.qcard{padding:clamp(20px,4vw,36px)}
+.qcard h2{margin-bottom:18px}
+.order li{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg)}
+.order li span{flex:1}
+.order{list-style:none;padding:0;margin:0}
+.ring{width:160px;height:160px}
+.ring circle{fill:none;stroke-width:12}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.memd{display:grid;gap:8px;margin-top:16px}
+.memd div{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--bg2);animation:vin .4s backwards}
+.memd svg{color:var(--blue);margin-top:2px}
+canvas.conf{position:fixed;inset:0;pointer-events:none;z-index:95;width:100%;height:100%}
+
+/* progress */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis .card{padding:16px}
+.kpis span{font-size:14px;color:var(--mute)}
+.map svg{width:100%;height:auto;display:block}
+.map .cn{cursor:pointer}
+.map .cn circle{stroke:var(--card);stroke-width:3;transition:r .2s}
+.map .cn:hover circle,.map .cn:focus circle{stroke:var(--lime);stroke-width:4}
+.map .cn text{font:600 18px Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.map .cn text.v{font:700 17px var(--mono)}
+.map .pe{stroke:var(--line);stroke-width:2;fill:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.fc svg{width:100%;display:block;overflow:visible}
+.fc text{font:500 13px Inter,sans-serif;fill:var(--mute)}
+.fc .ax{stroke:var(--line)}
+.fc .ln{fill:none;stroke-width:2.5}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-110%);z-index:5}
+.plan{display:grid;gap:8px}
+.plan div{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--bg2)}
+.plan div.today{background:var(--bsoft)}
+.plan b{font-family:var(--hd)}
+.mem{display:grid;gap:10px}
+.mem .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line)}
+.mem .it input{width:100%;border:1px solid var(--blue);border-radius:8px;padding:6px 8px;background:var(--bg);font-size:16px}
+.sw{position:relative;width:52px;height:30px;border-radius:99px;border:0;background:var(--line);flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgb(0 0 0/.3)}
+.sw[aria-checked=true]{background:var(--blue)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+
+/* syllabus */
+.syl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media(max-width:1000px){.syl{grid-template-columns:minmax(0,1fr)}}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.steps span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--bg2);color:var(--mute)}
+.steps span.on{background:var(--bsoft);color:var(--blue)}.steps span.done{background:var(--lime);color:var(--lk)}
+.course{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);animation:vin .45s backwards}
+.crow .lnk{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.crow .dt{font:600 14px var(--mono);color:var(--blue);text-align:right}
+.crow.known{opacity:.8;border-style:dashed}
+.sumline{font:600 20px/1.3 var(--hd);margin-bottom:12px}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:80;background:rgb(8 9 20/.55);display:grid;place-items:start center;padding:10vh 16px 16px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.pal{width:min(640px,100%);background:var(--card);border-radius:18px;box-shadow:0 30px 80px -20px rgb(0 0 0/.6);overflow:hidden;border:1px solid var(--line)}
+.pal input{width:100%;border:0;outline:0;background:transparent;padding:18px 20px;font-size:18px;border-bottom:1px solid var(--line)}
+.pal ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+.pal li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;cursor:pointer}
+.pal li[aria-selected=true]{background:var(--bsoft);color:var(--blue)}
+.pal li span{flex:1}
+.dlg{width:min(560px,100%);background:var(--card);border-radius:20px;padding:24px;box-shadow:0 30px 80px -20px rgb(0 0 0/.6);border:1px solid var(--line);max-height:80vh;overflow:auto}
+.dlg pre{white-space:pre-wrap;background:var(--bg2);padding:14px;border-radius:12px;font:500 13.5px/1.6 var(--mono);max-height:40vh;overflow:auto}
+.voice{place-items:center;padding:16px;background:rgb(8 9 30/.82)}
+.vbox{width:min(560px,100%);background:#11124a;color:#fff;border-radius:28px;padding:28px;text-align:center;box-shadow:0 30px 80px -20px #000}
+.orb{width:180px;height:180px;margin:10px auto 18px;position:relative}
+.orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#d4ff3a 18%,#5a5dff 55%,#2b2ff5 100%);transition:transform .4s}
+.orb b{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgb(212 255 58/.5);opacity:0}
+.orb.listening i{animation:breathe 1.4s ease-in-out infinite}
+.orb.listening b{animation:ripple 1.6s ease-out infinite}
+.orb.speaking i{animation:talk .45s ease-in-out infinite alternate}
+.orb.thinking i{animation:sp 2.4s linear infinite}
+@keyframes breathe{50%{transform:scale(1.07)}}@keyframes talk{to{transform:scale(1.12)}}
+@keyframes ripple{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+.vlog{text-align:left;max-height:200px;overflow:auto;display:grid;gap:8px;margin:14px 0;font-size:15px}
+.vlog p{padding:8px 12px;border-radius:12px;background:rgb(255 255 255/.08)}
+.vlog p.u{background:rgb(212 255 58/.16)}
+.vbox .note{color:#c8caff}
+.vbox input{width:100%;height:46px;border-radius:12px;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.08);color:#fff;padding:0 12px;font-size:16px}
+.tour{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:70;width:min(760px,calc(100% - 24px));background:#0e0f15;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 20px 60px -20px #000;display:grid;gap:10px;animation:vin .3s;border:1px solid #2b2d3a}
+.tour .row{justify-content:space-between;flex-wrap:nowrap}
+.tour p{font-size:16px}
+.tour .tp{height:4px;background:#2b2d3a;border-radius:4px;overflow:hidden}.tour .tp i{display:block;height:100%;width:0;background:var(--lime)}
+.tour .btn.ghost{color:#fff;border-color:#3a3c4c}
+.tour .btn.ghost:hover{background:#1d1f2a}
+@media(max-width:860px){.tour{bottom:76px}}
+.onb{max-width:680px;margin:0 auto}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0b0c11);border-color:transparent}
+.seg button[disabled]{opacity:.55;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <a class="logo" href="#home" aria-label="StudyCompass home"><b><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg></b><span>StudyCompass</span></a>
+ <button class="cmd" id="cmdBtn" aria-label="Search or jump to (Ctrl K)"><svg class="i" data-i="search"></svg><span>Search topics or jump to…</span><kbd>Ctrl K</kbd></button>
+ <div class="tb">
+  <span class="pill fire hide-m" title="Study streak"><svg class="i" data-i="flame"></svg><span id="streakN">12</span> days</span>
+  <button class="btn sm lime" id="voiceBtn"><svg class="i" data-i="wave"></svg><span class="hide-m">Talk it through</span><span class="sr">Open voice tutor</span></button>
+
+ </div>
+</header>
+<div class="app">
+ <nav class="rail" aria-label="Main">
+  <a href="#home" data-r="home"><svg class="i" data-i="home"></svg>Home</a>
+  <a href="#navigator" data-r="navigator"><svg class="i" data-i="compass"></svg>Topic Navigator</a>
+  <a href="#lesson" data-r="lesson"><svg class="i" data-i="play"></svg>Lesson</a>
+  <a href="#sandbox" data-r="sandbox"><svg class="i" data-i="nodes"></svg>Visual sandbox</a>
+  <a href="#check" data-r="check"><svg class="i" data-i="check"></svg>Check</a>
+  <a href="#progress" data-r="progress"><svg class="i" data-i="chart"></svg>Progress and memory</a>
+  <a href="#syllabus" data-r="syllabus"><svg class="i" data-i="upload"></svg>Syllabus to course</a>
+  <div class="sp"></div>
+  <button class="btn ghost" id="tourBtn2"><svg class="i" data-i="play"></svg>1-minute demo</button>
+  <p class="mini">Prototype with sample data. Press <kbd>?</kbd> for shortcuts.</p>
+ </nav>
+ <main id="main" tabindex="-1">
+
+ <!-- HOME -->
+ <section class="view" id="v-home" data-title="Home" hidden>
+  <div class="band">
+   <div class="wrap hero">
+    <div>
+     <p class="mute" id="greet">Good evening. 4 reviews are waiting, about 5 minutes.</p>
+     <h1 style="margin-top:10px">What do you want to learn?</h1>
+     <p class="lead">Ask once. Land on the exact minute of a vetted lecture or the exact page of the book, watch it work, and prove you got it.</p>
+     <form class="ask" id="askForm" role="search">
+      <label class="sr" for="askIn">What do you want to learn?</label>
+      <input id="askIn" autocomplete="off" placeholder="how does deleting from a BST work, I want a video">
+      <button type="button" class="ib" id="askMic" aria-label="Speak your question" hidden><svg class="i" data-i="mic"></svg></button>
+      <button class="ib go" aria-label="Find it"><svg class="i" data-i="arrow"></svg></button>
+     </form>
+     <div class="sugs" id="sugs"></div>
+     <div class="row" style="margin-top:22px">
+      <button class="btn lime" id="tourBtn"><svg class="i" data-i="play"></svg>Watch the 1-minute demo</button>
+      <a class="btn ghost" href="#welcome" style="color:#fff;border-color:rgb(255 255 255/.35)">New here? Set up in 30 seconds</a>
+     </div>
+    </div>
+    <div aria-hidden="true"><svg class="compass" id="compass" viewBox="0 0 440 440"></svg></div>
+   </div>
+  </div>
+  <div class="wrap">
+   <div class="cgrid">
+    <div class="card c8">
+     <div class="cardh"><h3><svg class="i" data-i="play"></svg>Continue where you left off</h3><span class="tag t-rev"><svg class="i" data-i="shield"></svg>Reviewed by a person</span></div>
+     <div class="row" style="align-items:stretch;flex-wrap:nowrap">
+      <div class="thumb hide-m" style="width:200px;flex:none" id="contThumb"></div>
+      <div style="flex:1">
+       <p style="font:600 22px/1.2 var(--hd)">BST deletion: the two-children case</p>
+       <p class="mute" style="margin-top:6px">Stopped at 7:58 of the verified 6:42 to 9:10 moment. Last time, a visual fixed your mistake about successors.</p>
+       <div class="bar" style="margin-top:14px"><i style="width:48%" id="contBar"></i></div>
+       <div class="row" style="margin-top:14px"><a class="btn" href="#lesson" data-topic="bstdel"><svg class="i" data-i="play"></svg>Resume at 7:58</a><a class="btn ghost" href="#sandbox">Open the visual</a></div>
+      </div>
+     </div>
+    </div>
+    <div class="card c4">
+     <div class="cardh"><h3><svg class="i" data-i="flame"></svg>Streak</h3><span class="note">Freeze ready</span></div>
+     <p class="kpi"><span id="streakBig">12</span> days</p>
+     <div class="week" id="week"></div>
+    </div>
+    <div class="card c4">
+     <div class="cardh"><h3><svg class="i" data-i="clock"></svg>Reviews due today</h3></div>
+     <p class="kpi" id="dueN">4</p>
+     <p class="mute">Linked list insertion, stacks, BST search and BST deletion. About 5 minutes.</p>
+     <button class="btn" style="margin-top:14px;width:100%" id="startReview">Start 5-minute review</button>
+    </div>
+    <div class="card c4">
+     <div class="cardh"><h3><svg class="i" data-i="brain"></svg>Forgetting forecast</h3></div>
+     <p style="font:600 20px/1.3 var(--hd)" id="fcLine">You'll start forgetting BST deletion around Friday.</p>
+     <p class="mute" style="margin-top:6px">A 3-minute review today keeps it.</p>
+     <a class="btn ghost" style="margin-top:14px;width:100%" href="#progress">See all forecasts</a>
+    </div>
+    <div class="card c4">
+     <div class="cardh"><h3><svg class="i" data-i="upload"></svg>Syllabus to course</h3></div>
+     <p class="mute">Paste your course syllabus. Get a full path to your exam, with a verified moment, a book section, a visual and a check for every topic.</p>
+     <a class="btn ghost" style="margin-top:14px;width:100%" href="#syllabus">Build my course</a>
+    </div>
+    <div class="card c12">
+     <div class="cardh"><h3>Today's loop</h3><span class="note">Each step feeds the next, and memory sharpens it for you</span></div>
+     <div class="loop">
+      <div class="done"><b>Find</b><span>Two-children case at 6:42</span></div>
+      <div class="done"><b>Teach</b><span>Tutor and visual</span></div>
+      <div><b>Check</b><span>4 questions waiting</span></div>
+      <div><b>Remember</b><span>Updates after the check</span></div>
+      <div><b>Guide</b><span>AVL rotations next</span></div>
+     </div>
+    </div>
+   </div>
+   <p class="note" style="margin-top:16px">Sample learner data for this prototype. Sources, creators and timestamps are illustrative.</p>
+  </div>
+ </section>
+
+ <!-- WELCOME -->
+ <section class="view" id="v-welcome" data-title="Welcome" hidden>
+  <div class="wrap onb">
+   <p class="mute" id="onbStep">Step 1 of 3</p>
+   <div class="dots" id="onbDots"><i class="on"></i><i></i><i></i></div>
+   <div class="card qcard" id="onbCard"></div>
+  </div>
+ </section>
+
+ <!-- NAVIGATOR -->
+ <section class="view" id="v-navigator" data-title="Topic Navigator" hidden>
+  <div class="wrap">
+   <h1 style="font-size:clamp(28px,3.4vw,40px)">Topic Navigator</h1>
+   <p class="mute" style="margin:6px 0 18px">Exact moments and pages, each with a verified location and the reason it matched.</p>
+   <form class="qbox" id="navForm" role="search">
+    <svg class="i" data-i="compass" style="color:var(--blue)"></svg>
+    <label class="sr" for="navIn">Search</label>
+    <input id="navIn" autocomplete="off" placeholder="What do you need to learn?">
+    <button class="btn">Find</button>
+   </form>
+   <div class="parse" id="parse" aria-live="polite"></div>
+   <p class="note" id="parseBy"></p>
+   <div class="results" id="results" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <!-- LESSON -->
+ <section class="view" id="v-lesson" data-title="Lesson" hidden>
+  <div class="wrap">
+   <div class="row" style="justify-content:space-between;margin-bottom:16px">
+    <div><p class="mute" id="lesCrumb">Data structures · Trees</p><h1 style="font-size:clamp(26px,3vw,38px)" id="lesTitle">BST deletion</h1></div>
+    <div class="right"><a class="btn ghost" href="#sandbox"><svg class="i" data-i="nodes"></svg>Visual</a><a class="btn" href="#check"><svg class="i" data-i="check"></svg>Check me</a></div>
+   </div>
+   <div class="lesson">
+    <div class="grid">
+     <div class="player">
+      <div class="screen"><svg id="lecSvg" viewBox="0 0 640 360" role="img" aria-label="Sample lecture frame"></svg></div><div class="cap" id="capLine" aria-live="off"></div>
+      <div class="pctl">
+       <button class="ib" id="ppBtn" aria-label="Play"><svg class="i" data-i="play"></svg></button>
+       <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Video position" aria-valuemin="0"><div class="trk"></div><div class="seg" id="tlSeg"></div><div class="pos" id="tlPos"></div><div class="knob" id="tlKnob"></div></div>
+       <span class="time" id="tmLbl">6:42</span>
+      </div>
+      <div class="pinfo">
+       <div class="row" style="justify-content:space-between"><b id="vidTitle">BST deletion: all three cases</b><span class="tag t-rev" id="vidTrust"><svg class="i" data-i="shield"></svg>Reviewed by a person</span></div>
+       <p class="note" id="vidMeta">Sample lecture. Opens at the verified moment, 6:42 to 9:10. The real app plays the official YouTube embed.</p>
+       <div class="row" id="rightMoment"><span>Was this the right moment?</span><button class="btn sm ghost" style="color:#fff;border-color:rgb(255 255 255/.3)" data-rm="yes">Yes</button><button class="btn sm ghost" style="color:#fff;border-color:rgb(255 255 255/.3)" data-rm="no">Not quite</button></div>
+      </div>
+     </div>
+     <div class="card" id="bookCard"></div>
+    </div>
+    <div class="chat" aria-label="Tutor chat">
+     <div class="chath">
+      <b style="font-family:var(--hd);font-size:18px">Tutor</b>
+      <span class="live" id="liveBadge"><i></i><span>Demo answers</span></span>
+      <span style="flex:1"></span>
+      <button class="ib" id="readAloud" aria-pressed="false" aria-label="Read answers aloud" hidden><svg class="i" data-i="speaker"></svg></button>
+     </div>
+     <div class="msgs" id="msgs" aria-live="polite"></div>
+     <div class="qchips" id="qchips"></div>
+     <form class="cin" id="chatForm">
+      <label class="sr" for="chatIn">Ask the tutor</label>
+      <textarea id="chatIn" rows="1" placeholder="Ask anything about this moment…"></textarea>
+      <button type="button" class="ib" id="chatMic" aria-label="Dictate" hidden><svg class="i" data-i="mic"></svg></button>
+      <button class="ib" style="background:var(--blue);color:light-dark(#fff,#0b0c11);border:0" aria-label="Send"><svg class="i" data-i="arrow"></svg></button>
+     </form>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- SANDBOX -->
+ <section class="view" id="v-sandbox" data-title="Visual sandbox" hidden>
+  <div class="wrap">
+   <div class="row" style="justify-content:space-between;margin-bottom:14px">
+    <div><h1 style="font-size:clamp(26px,3vw,38px)">Visual sandbox</h1><p class="mute" style="margin-top:4px">The tutor plans the steps. Code runs and draws them, so a pointer is never wrong.</p></div>
+    <div class="tabs" role="tablist" aria-label="Structure" id="sbTabs">
+     <button role="tab" aria-selected="true" data-k="ll">Linked list insert</button>
+     <button role="tab" aria-selected="false" data-k="bst">BST delete</button>
+     <button role="tab" aria-selected="false" data-k="stk">Stack</button>
+    </div>
+   </div>
+   <div class="sbx">
+    <div class="stage" id="stage" tabindex="0" aria-label="Animation stage. Use left and right arrow keys to step.">
+     <div class="vwrap"><svg class="viz" id="viz" role="img" aria-labelledby="scapT"></svg></div>
+     <div id="predictBox"></div>
+     <div class="scap"><span class="n" id="scapN">1/1</span><p id="scapT" aria-live="polite">Ready.</p></div>
+     <div class="ctl">
+      <button class="ib" id="sbReset" aria-label="Reset"><svg class="i" data-i="reset"></svg></button>
+      <button class="ib" id="sbBack" aria-label="Step back"><svg class="i" data-i="back"></svg></button>
+      <button class="ib" id="sbPlay" aria-label="Play" style="background:var(--blue);color:light-dark(#fff,#0b0c11);border:0"><svg class="i" data-i="play"></svg></button>
+      <button class="ib" id="sbFwd" aria-label="Step forward"><svg class="i" data-i="fwd"></svg></button>
+      <input type="range" class="scrub" id="sbScrub" min="0" max="0" value="0" aria-label="Step">
+      <label class="sr" for="sbSpeed">Speed</label>
+      <select id="sbSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      <button class="btn sm ghost" id="sbPredict" aria-pressed="true" style="min-height:44px"><svg class="i" data-i="brain"></svg>Predict first: on</button>
+     </div>
+    </div>
+    <div class="side">
+     <div class="card" id="sbInputs"></div>
+     <div><p class="note" style="margin-bottom:6px">What the code is doing</p><div class="code" id="sbCode"></div></div>
+     <div class="card" id="teachCard" hidden>
+      <h3>Teach the AI</h3>
+      <p class="mute" style="margin:6px 0 12px">Pip, an AI student, will insert a node. Watch closely and find the step where Pip goes wrong.</p>
+      <button class="btn" id="teachBtn" style="width:100%">Watch Pip try</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- CHECK -->
+ <section class="view" id="v-check" data-title="Check" hidden>
+  <div class="wrap qwrap">
+   <div class="row" style="justify-content:space-between;margin-bottom:14px"><div><p class="mute" id="chkSub">BST deletion · 5 questions</p><h1 style="font-size:clamp(26px,3vw,36px)" id="chkTitle">Quick check</h1></div><span class="tag t-ch" id="chkCount">1 of 5</span></div>
+   <div class="dots" id="chkDots"></div>
+   <div class="card qcard" id="qcard"></div>
+  </div>
+ </section>
+
+ <!-- PROGRESS -->
+ <section class="view" id="v-progress" data-title="Progress and memory" hidden>
+  <div class="wrap">
+   <h1 style="font-size:clamp(26px,3.4vw,42px);max-width:22ch" id="progHead">You know 7 of 12 core concepts. BST deletion needs a review by Friday.</h1>
+   <div class="kpis" style="margin-top:20px" id="kpis"></div>
+   <div class="cgrid" style="margin-top:16px">
+    <div class="card c7 map">
+     <div class="cardh"><h3>Concept map</h3><div class="legend"><span><i style="background:#c9cbff"></i>Started</span><span><i style="background:#6a6dff"></i>Getting there</span><span><i style="background:#2124c4"></i>Mastered</span><span><i style="background:var(--bg2);border:2px dashed var(--mute)"></i>Not yet</span></div></div>
+     <div class="mapw"><svg id="cmap" viewBox="0 0 700 450" role="img" aria-label="Concept map coloured by mastery"></svg></div>
+     <p class="note">Select a concept to see what memory knows about it.</p>
+    </div>
+    <div class="card c5" id="cdetail"></div>
+    <div class="card c7 fc">
+     <div class="cardh"><h3>Forgetting forecast</h3><button class="btn sm" id="fcReview">3-minute review now</button></div>
+     <p class="mute" style="margin-bottom:10px">Chance you'd recall each concept today and over the next two weeks, if you don't review. Reviewing before the 90% line keeps it.</p>
+     <div class="legend" id="fcLegend" style="margin-bottom:6px"></div>
+     <div style="position:relative" id="fcBox"><svg id="fc" height="280" role="img" aria-label="Recall forecast chart"></svg></div>
+     <details style="margin-top:10px"><summary>Show as a table</summary><div class="scroll" id="fcTable"></div></details>
+     <p class="note" style="margin-top:6px">Modelled with the FSRS forgetting curve on sample review history.</p>
+    </div>
+    <div class="card c5">
+     <div class="cardh"><h3>Study plan</h3><span class="note" id="examLbl"></span></div>
+     <div class="plan" id="plan"></div>
+    </div>
+    <div class="card c12">
+     <div class="cardh"><h3>What StudyCompass knows about you</h3><div class="row"><span class="mute">Adaptive memory</span><button class="sw" role="switch" aria-checked="true" id="memSw" aria-label="Adaptive memory"></button></div></div>
+     <p class="mute" style="margin-bottom:12px">Built only from what you did, never from labels. Edit or delete anything. Memory is never used to train outside models.</p>
+     <div class="mem" id="mem"></div>
+     <div class="row" style="margin-top:14px"><button class="btn ghost" id="proofBtn"><svg class="i" data-i="copy"></svg>Export proof of learning</button><button class="btn ghost" id="wipeBtn" style="color:var(--bad)"><svg class="i" data-i="trash"></svg>Delete everything</button></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- SYLLABUS -->
+ <section class="view" id="v-syllabus" data-title="Syllabus to course" hidden>
+  <div class="wrap">
+   <h1 style="font-size:clamp(26px,3.4vw,42px)">Syllabus to course in one minute</h1>
+   <p class="mute" style="margin:6px 0 20px">Every line becomes a path: the best verified moment, a book section, a visual and a check, scheduled up to your exam.</p>
+   <div class="syl">
+    <form class="card grid" id="sylForm">
+     <div class="fld"><label for="sylTxt">Your syllabus or exam topics</label><textarea id="sylTxt" rows="11"></textarea></div>
+     <div class="row" style="align-items:end">
+      <div class="fld" style="flex:1"><label for="sylDate">Exam date</label><input type="date" id="sylDate"></div>
+      <div class="fld" style="flex:1"><label for="sylMin">Minutes a day</label><select id="sylMin"><option>15</option><option selected>25</option><option>40</option><option>60</option></select></div>
+     </div>
+     <div class="row"><button class="btn" id="sylGo"><svg class="i" data-i="wand"></svg>Build my course</button><label class="btn ghost" for="sylFile"><svg class="i" data-i="upload"></svg>Upload .txt</label><input type="file" id="sylFile" accept=".txt,.md,text/plain" class="sr"></div>
+     <p class="note">Sample syllabus. Paste your own to try it.</p>
+    </form>
+    <div>
+     <div class="steps" id="sylSteps"><span>Read lines</span><span>Map to concepts</span><span>Find verified moments</span><span>Schedule to exam</span></div>
+     <div id="sylOut"><div class="empty"><h3>Your course appears here</h3><p class="mute" style="margin-top:6px">Press Build my course. Topics you already know get a quick review instead of a full lesson.</p></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ </main>
+</div>
+<nav class="bnav" aria-label="Main">
+ <a href="#home" data-r="home"><svg class="i" data-i="home"></svg>Home</a>
+ <a href="#navigator" data-r="navigator"><svg class="i" data-i="compass"></svg>Find</a>
+ <a href="#lesson" data-r="lesson"><svg class="i" data-i="play"></svg>Learn</a>
+ <a href="#sandbox" data-r="sandbox"><svg class="i" data-i="nodes"></svg>Visual</a>
+ <a href="#check" data-r="check"><svg class="i" data-i="check"></svg>Check</a>
+ <a href="#progress" data-r="progress"><svg class="i" data-i="chart"></svg>You</a>
+</nav>
+<div id="ovl"></div>
+<div id="toastBox" role="status" aria-live="polite"></div>
+<script>
+{
+/* ========== core ========== */
+const I={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',flame:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/>',wave:'<path d="M3 11v2M7 8v8M11 5v14M15 8v8M19 10v4"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',play:'<path d="M7 4.5v15l12-7.5z"/>',pause:'<path d="M8 5v14M16 5v14"/>',nodes:'<rect x="2.5" y="9" width="6" height="6" rx="1.5"/><rect x="15.5" y="9" width="6" height="6" rx="1.5"/><path d="M8.5 12h7m-2-2 2 2-2 2"/>',check:'<path d="m4.5 12.5 5 5 10-11"/>',chart:'<path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/>',upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',shield:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',speaker:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',reset:'<path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.3-7.6L4 10"/>',back:'<path d="M6 5v14M19 5 9 12l10 7z"/>',fwd:'<path d="M18 5v14M5 5l10 7-10 7z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',wand:'<path d="m4 20 11-11M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.7 1.3L21 13l-1.3.7L19 15l-.7-1.3L17 13l1.3-.7z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5"/><path d="M8 7h7"/>',video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',key:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',robot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 17h6"/>'};
+const ic=(n,s='')=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${s?` style="${s}"`:''}>${I[n]||''}</svg>`;
+const hydrate=(root=document)=>root.querySelectorAll('svg[data-i]').forEach(s=>{s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=I[s.dataset.i]||'';s.removeAttribute('data-i')});
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const mq=matchMedia('(prefers-reduced-motion: reduce)');let RM=mq.matches;mq.addEventListener?.('change',e=>RM=e.matches);
+const DAY=864e5,today=new Date();today.setHours(0,0,0,0);
+const addD=n=>new Date(today.getTime()+n*DAY);
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmtD=d=>d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+const dayName=n=>n===0?'today':n===1?'tomorrow':n<7?WD[addD(n).getDay()]:addD(n).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseYmd=s=>{const[a,b,c]=String(s).split('-').map(Number);return a?new Date(a,b-1,c):null};
+function nextExam(){let d=new Date(today.getFullYear(),0,20);if(d<=addD(6))d=new Date(today.getFullYear()+1,0,20);return d}
+const EXAM=nextExam();
+const daysTo=d=>Math.round((d-today)/DAY);
+function toast(msg,undo){const b=$('#toastBox');b.innerHTML='';const t=document.createElement('div');t.className='toast';t.textContent=msg;if(undo){const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{undo();t.remove()};t.append(u)}b.append(t);clearTimeout(toast.t);toast.t=setTimeout(()=>t.remove(),undo?6000:3200)}
+
+/* ========== data ========== */
+const CONCEPTS=[
+ {id:'arr',name:'Arrays',m:.92,last:9,S:40,pre:[],x:90,y:70},
+ {id:'ll',name:'Linked lists',m:.81,last:4,S:14,pre:['arr'],x:260,y:70},
+ {id:'llins',name:'List insertion',m:.71,last:3,S:9,pre:['ll'],x:430,y:70},
+ {id:'stk',name:'Stacks',m:.86,last:6,S:21,pre:['arr'],x:90,y:200},
+ {id:'que',name:'Queues',m:.58,last:8,S:7,pre:['ll'],x:600,y:70},
+ {id:'rec',name:'Recursion',m:.66,last:5,S:10,pre:['stk'],x:90,y:330},
+ {id:'bt',name:'Binary trees',m:.69,last:5,S:11,pre:['rec','ll'],x:260,y:250},
+ {id:'bst',name:'BST search',m:.77,last:4,S:12,pre:['bt'],x:430,y:200},
+ {id:'bstdel',name:'BST deletion',m:.48,last:2,S:4,pre:['bst'],x:600,y:200},
+ {id:'avl',name:'AVL rotations',m:.1,last:null,S:0,pre:['bstdel'],x:600,y:340},
+ {id:'heap',name:'Heaps',m:0,last:null,S:0,pre:['bt'],x:260,y:380},
+ {id:'graph',name:'Graphs',m:0,last:null,S:0,pre:['que','rec'],x:430,y:340}];
+const CBY=Object.fromEntries(CONCEPTS.map(c=>[c.id,c]));
+const MISTAKES={llins:['Loses the rest of the list by setting prev.next before node.next','Forgets to move head when inserting at position 0'],bstdel:["Forgets the successor's right child when removing the successor"],que:['Mixes up front and rear after a dequeue'],rec:['Leaves out the base case']};
+
+const K='studycompass-proto-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch{return{}}};
+const saved=load();
+const S={mastery:saved.mastery||Object.fromEntries(CONCEPTS.map(c=>[c.id,c.m])),
+ memory:saved.memory||[
+  {id:'goal',k:'Goal',v:`DSA exam on ${EXAM.toLocaleDateString(undefined,{day:'numeric',month:'long'})}`},
+  {id:'help',k:'What helps you',v:'A short video moment, then a visual. You passed 4 of 5 checks after that combination.'},
+  {id:'mis1',k:'Known mistake',v:'Loses the rest of the list by setting prev.next before node.next'},
+  {id:'mis2',k:'Known mistake',v:"Forgets the successor's right child when removing the successor"},
+  {id:'pace',k:'Pace and level',v:'Prefers short answers with one worked example. Uses hints rarely.'},
+  {id:'src',k:'Sources that worked',v:'Lecture-style videos under 15 minutes, and open textbook sections with diagrams.'}],
+ memOn:saved.memOn??true,streak:saved.streak||12,due:saved.due??4,topic:saved.topic||'bstdel',reviewed:saved.reviewed||{},onb:saved.onb||null};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+
+/* ========== live capabilities ========== */
+const CAP={sample:null,tts:null,dict:null};
+const onCap=[];
+if(window.claude?.use){
+ claude.use('sample').then(s=>{CAP.sample=s;onCap.forEach(f=>f())}).catch(()=>{});
+ claude.use('tts').then(t=>{CAP.tts=t;onCap.forEach(f=>f())}).catch(()=>{});
+ claude.use('dictation').then(d=>{CAP.dict=d;onCap.forEach(f=>f())}).catch(()=>{});
+}
+async function ask(input,opts={}){ // live Claude or null
+ if(!CAP.sample)return null;
+ try{return await CAP.sample(input,{cache:false,...opts})}catch(e){if(e?.code==='not_granted'){CAP.sample=null;onCap.forEach(f=>f())}if(e?.text)return{text:e.text,truncated:true};return null}
+}
+async function askJson(input,opts={}){if(!CAP.sample?.json)return null;try{return await CAP.sample.json(input,{modelTier:'quick',...opts})}catch(e){if(e?.code==='not_granted'){CAP.sample=null;onCap.forEach(f=>f())}return null}}
+function speak(text){if(!CAP.tts)return Promise.resolve();return CAP.tts.speak(String(text).slice(0,1990)).catch(()=>{})}
+
+/* ========== router ========== */
+const ROUTES=['home','welcome','navigator','lesson','sandbox','check','progress','syllabus'];
+const enter={};let cur=null;
+function show(){
+ const r=ROUTES.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ const doit=()=>{
+  $$('.view').forEach(v=>v.hidden=v.id!=='v-'+r);
+  $$('[data-r]').forEach(a=>a.dataset.r===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=($('#v-'+r).dataset.title)+' · StudyCompass prototype';
+  if(cur&&cur!==r){window.scrollTo(0,0);const h=$('#v-'+r+' h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+  cur=r;enter[r]?.();
+ };
+ if(document.startViewTransition&&!RM&&cur&&cur!==r)document.startViewTransition(doit);else doit();
+}
+addEventListener('hashchange',show);
+const go=r=>{if(location.hash==='#'+r){if(cur!==r)show()}else location.hash=r};
+
+/* ========== topics ========== */
+function detect(q){q=q.toLowerCase();
+ if(/avl|rotation|balanc/.test(q))return'avl';
+ if(/bst|binary search tree|successor|search tree|tree.*delet|delet.*tree/.test(q))return'bstdel';
+ if(/linked|list|pointer|insert|node/.test(q))return'llins';
+ if(/stack|push|pop|lifo|undo/.test(q))return'stk';
+ if(/queue|fifo|enqueue/.test(q))return'que';
+ if(/heap|priority/.test(q))return'heap';
+ if(/graph|bfs|dfs|dijkstra/.test(q))return'graph';
+ if(/recurs/.test(q))return'rec';
+ if(/tree|travers/.test(q))return'bt';
+ if(/array/.test(q))return'arr';
+ return null}
+
+/* ========== home ========== */
+const SUGS=['Deleting from a BST, two children','Insert into a linked list at position 2','Why is a stack last in, first out?','A video on AVL rotations'];
+const CMP=[['Arrays','arr'],['Linked lists','llins'],['Stacks','stk'],['Queues','que'],['Recursion','rec'],['Trees','bt'],['BST deletion','bstdel'],['AVL','avl']];
+function drawCompass(){
+ const c=220,ticks=Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,r1=i%9===0?184:192;return`<line x1="${c+Math.sin(a)*r1}" y1="${c-Math.cos(a)*r1}" x2="${c+Math.sin(a)*200}" y2="${c-Math.cos(a)*200}" stroke="#fff" stroke-opacity="${i%9===0?.8:.3}" stroke-width="${i%9===0?2:1}"/>`}).join('');
+ const lab=CMP.map(([n,id],i)=>{const a=i*45*Math.PI/180,x=c+Math.sin(a)*136,y=c-Math.cos(a)*136,w=n.length*7.6+20;return`<g class="cl" data-id="${id}"><rect x="${x-w/2}" y="${y-15}" width="${w}" height="30" rx="15" fill="#fff" fill-opacity=".1"/><text x="${x}" y="${y+5}" text-anchor="middle">${n}</text></g>`}).join('');
+ $('#compass').innerHTML=`<g class="spinr">${ticks}</g><circle cx="${c}" cy="${c}" r="164" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".2"/>${lab}
+ <g class="needle" id="needle"><polygon points="${c},${c-96} ${c+15},${c} ${c-15},${c}" fill="#d4ff3a"/><polygon points="${c},${c+96} ${c+15},${c} ${c-15},${c}" fill="#fff" fill-opacity=".55"/><circle cx="${c}" cy="${c}" r="11" fill="#0e0f15" stroke="#d4ff3a" stroke-width="3"/></g>`;
+ {const g=$('#compass .spinr');g.style.transformOrigin='220px 220px';if(!RM&&g.animate)g.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:120000,iterations:Infinity})}
+ point('bstdel');
+}
+let needleA=0;
+function point(id){const i=CMP.findIndex(x=>x[1]===id);let a=i<0?needleA+25:i*45;
+ let d=((a-needleA)%360+540)%360-180;needleA+=d;$('#needle').style.transform=`rotate(${needleA}deg)`;
+ $$('#compass .cl').forEach(g=>{const on=g.dataset.id===id;g.querySelector('rect').setAttribute('fill',on?'#d4ff3a':'#fff');g.querySelector('rect').setAttribute('fill-opacity',on?1:.1);g.querySelector('text').setAttribute('fill',on?'#0e0f15':'#fff')})}
+function initHome(){
+ const h=new Date().getHours();
+ $('#greet').textContent=`${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}. ${S.due?`${S.due} review${S.due>1?'s are':' is'} waiting, about ${Math.max(2,S.due+1)} minutes.`:'All reviews done for today.'}`;
+ $('#sugs').innerHTML=SUGS.map(s=>`<button type="button" class="chip">${esc(s)}</button>`).join('');
+ $$('#sugs .chip').forEach(b=>{b.onclick=()=>search(b.textContent);b.onmouseenter=b.onfocus=()=>point(detect(b.textContent))});
+ $('#askIn').oninput=e=>{const t=detect(e.target.value);if(t)point(t)};
+ $('#askForm').onsubmit=e=>{e.preventDefault();search($('#askIn').value||$('#askIn').placeholder)};
+ const wk=$('#week'),di=(today.getDay()+6)%7;wk.innerHTML=['M','T','W','T','F','S','S'].map((d,i)=>`<span class="${i<=di?'on':''} ${i===di?'today':''}" aria-label="${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]}${i<=di?', studied':''}">${d}</span>`).join('');
+ $('#streakN').textContent=$('#streakBig').textContent=S.streak;$('#dueN').textContent=S.due;
+ const c=CBY.bstdel,dleft=Math.max(0,Math.round(stab('bstdel')-c.last));$('#fcLine').textContent=`You'll start forgetting BST deletion around ${dayName(dleft).replace(/^./,m=>m.toUpperCase())}.`;
+ $('#contThumb').innerHTML=thumbSvg('bst',0)+'<span class="ts">7:58</span>';
+ $('#contBar').style.width=Math.round(S.mastery.bstdel*100)+'%';
+ $('[data-topic]').onclick=e=>{e.preventDefault();openLesson('bstdel',{t:478})};
+}
+enter.home=initHome;
+function stab(id){const c=CBY[id];return c.S*(S.reviewed[id]?2.2:1)}
+
+/* ========== command palette & shortcuts ========== */
+const CMDS=[['Home','home','home'],['Topic Navigator','compass','navigator'],['Lesson: BST deletion','play','lesson'],['Visual sandbox: linked list insert','nodes',()=>openSandbox('ll')],['Visual sandbox: BST delete','nodes',()=>openSandbox('bst')],['Visual sandbox: stack','nodes',()=>openSandbox('stk')],['Teach the AI: find Pip\'s mistake','robot',()=>{openSandbox('ll');setTimeout(()=>$('#teachBtn').click(),400)}],['Quick check','check',()=>startCheck('bstdel')],['Daily review','clock',()=>startCheck('review')],['Progress and memory','chart','progress'],['Syllabus to course','upload','syllabus'],['Set up StudyCompass','user','welcome'],['Talk it through (voice tutor)','wave',()=>openVoice()],['Play the 1-minute demo','play',()=>startTour()],['Keyboard shortcuts','key',()=>shortcuts()]];
+function closeOv(){$('#ovl').innerHTML='';document.removeEventListener('keydown',ovKey,true);ovKey.back?.focus?.()}
+function ovKey(e){if(e.key==='Escape'){e.preventDefault();closeOv()}if(e.key==='Tab'){const f=$$('#ovl button,#ovl input,#ovl a,#ovl [tabindex="0"],#ovl textarea').filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
+function overlay(html,cls=''){ovKey.back=document.activeElement;$('#ovl').innerHTML=`<div class="ov ${cls}" role="dialog" aria-modal="true">${html}</div>`;hydrate($('#ovl'));const o=$('#ovl .ov');o.addEventListener('mousedown',e=>{if(e.target===o)closeOv()});document.addEventListener('keydown',ovKey,true);return o}
+function palette(){
+ const o=overlay(`<div class="pal"><label class="sr" for="palIn">Search or jump to</label><input id="palIn" placeholder="Type a topic or a command…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palList"><ul id="palList" role="listbox"></ul></div>`);
+ let sel=0,items=[];const inp=$('#palIn'),ul=$('#palList');
+ const run=it=>{closeOv();typeof it[2]==='function'?it[2]():go(it[2])};
+ const draw=()=>{const q=inp.value.trim().toLowerCase();items=CMDS.filter(c=>c[0].toLowerCase().includes(q));if(q)items.unshift([`Find “${inp.value.trim()}” in Topic Navigator`,'search',()=>search(inp.value.trim())]);sel=Math.min(sel,items.length-1);
+  ul.innerHTML=items.map((c,i)=>`<li role="option" id="po${i}" aria-selected="${i===sel}" data-i="${i}">${ic(c[1])}<span>${esc(c[0])}</span></li>`).join('');inp.setAttribute('aria-activedescendant','po'+sel);$$('li',ul).forEach(li=>li.onclick=()=>run(items[+li.dataset.i]))};
+ inp.oninput=()=>{sel=0;draw()};inp.onkeydown=e=>{if(e.key==='ArrowDown'){sel=(sel+1)%items.length;draw();e.preventDefault()}if(e.key==='ArrowUp'){sel=(sel-1+items.length)%items.length;draw();e.preventDefault()}if(e.key==='Enter'&&items[sel])run(items[sel])};
+ draw();inp.focus();
+}
+function shortcuts(){overlay(`<div class="dlg"><h2>Keyboard shortcuts</h2><table style="margin-top:14px"><tbody>${[['Ctrl K or ⌘ K','Search or jump anywhere'],['/','Ask a new question'],['?','Show this list'],['← →','Step the animation (sandbox)'],['Space','Play or pause the animation (sandbox)'],['1 to 4','Answer a question (check)'],['Esc','Close a dialog']].map(r=>`<tr><td><kbd>${r[0]}</kbd></td><td>${r[1]}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" onclick="document.getElementById('ovl').innerHTML=''">Done</button></div></div>`);$('#ovl .btn').focus()}
+const typing=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable;
+addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#ovl').innerHTML?closeOv():palette();return}
+ if(typing(e)||$('#ovl').innerHTML)return;
+ if(e.key==='/'){e.preventDefault();go('home');setTimeout(()=>$('#askIn').focus(),60)}
+ else if(e.key==='?'){shortcuts()}
+});
+$('#cmdBtn').onclick=palette;
+
+/* ========== tour ========== */
+let tourOn=false,tourI=0,tourTimer=null,tourPaused=false;
+const TOUR=[
+ {r:'home',cap:'One box to start. Ask for what you need, in your own words.',run:async()=>{const t='how does deleting from a BST work, I want a video';const el=$('#askIn');el.value='';for(const ch of t){if(!tourOn)return;el.value+=ch;await sleep(RM?0:28)}point('bstdel')}},
+ {r:'navigator',cap:'Topic Navigator parses the ask and returns verified moments, each saying why it matched. Not a list of links.',run:()=>search('how does deleting from a BST work, I want a video',true)},
+ {r:'lesson',cap:'The lecture opens at 6:42, the exact moment, with a tutor beside it that cites the video and the book.',run:async()=>{openLesson('bstdel');await sleep(900);if(tourOn)sendChat('Why the in-order successor?',true)}},
+ {r:'sandbox',cap:'Code draws the visual, so a pointer can never be wrong. The learner predicts each key step before seeing it.',run:()=>{openSandbox('bst');setTimeout(()=>tourOn&&SB.play(),500)}},
+ {r:'check',cap:'Four or five quick questions, hints before answers. Every mistake goes to memory.',run:()=>startCheck('bstdel')},
+ {r:'progress',cap:'Memory becomes a forgetting forecast and a plan to the exam. The learner can see, edit and delete all of it.',run:()=>{}},
+ {r:'syllabus',cap:'Paste a syllabus, get a full course in a minute: moment, book page, visual and check for every topic.',run:()=>setTimeout(()=>tourOn&&$('#sylGo').click(),600)}];
+function startTour(){tourOn=true;tourI=0;tourPaused=false;renderTour();runTour()}
+function renderTour(){let b=$('#tourBar');if(!b){b=document.createElement('div');b.id='tourBar';b.className='tour';b.setAttribute('role','region');b.setAttribute('aria-label','Demo tour');document.body.append(b)}
+ const t=TOUR[tourI];b.innerHTML=`<div class="row"><b style="font-family:var(--hd)">Demo ${tourI+1} of ${TOUR.length}</b><div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" id="tPrev" ${tourI?'':'disabled'}>Back</button><button class="btn sm ghost" id="tPause">${tourPaused?'Resume':'Pause'}</button><button class="btn sm lime" id="tNext">${tourI===TOUR.length-1?'Finish':'Next'}</button><button class="ib" style="background:transparent;color:#fff;border-color:#3a3c4c" id="tX" aria-label="Exit demo">${ic('x')}</button></div></div><p aria-live="polite">${esc(t.cap)}</p><div class="tp"><i id="tProg"></i></div>`;
+ $('#tPrev').onclick=()=>{tourI--;renderTour();runTour()};$('#tNext').onclick=()=>{if(tourI===TOUR.length-1)return endTour();tourI++;renderTour();runTour()};$('#tX').onclick=endTour;$('#tPause').onclick=()=>{tourPaused=!tourPaused;renderTour();if(!tourPaused)arm()}}
+function arm(){clearTimeout(tourTimer);const p=$('#tProg');if(!p||tourPaused)return;const ms=9000;p.style.transition='none';p.style.width='0';requestAnimationFrame(()=>{p.style.transition=`width ${ms}ms linear`;p.style.width='100%'});tourTimer=setTimeout(()=>{if(!tourOn||tourPaused)return;if(tourI<TOUR.length-1){tourI++;renderTour();runTour()}else endTour()},ms)}
+async function runTour(){const t=TOUR[tourI];go(t.r);await sleep(250);if(!tourOn)return;t.run();arm()}
+function endTour(){tourOn=false;clearTimeout(tourTimer);$('#tourBar')?.remove();toast('That is the full loop. Try it yourself: ask anything on Home.')}
+$('#tourBtn').onclick=startTour;$('#tourBtn2').onclick=startTour;
+
+/* ========== thumbnails & index ========== */
+function thumbSvg(kind,seed){
+ const bg=['#1b1d6b','#24156b','#0f2f5c','#3a1460'][seed%4];let d='';
+ if(kind.startsWith('bst')){const P=[[160,40],[95,85],[225,85],[60,130],[130,130],[195,130],[260,130]];d=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].map(([a,b])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>`).join('')+P.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="${i===0?'#d4ff3a':'#fff'}"/>`).join('')}
+ else if(kind==='ll'){d=[0,1,2,3].map(i=>`<rect x="${30+i*72}" y="70" width="44" height="36" rx="8" fill="${i===2?'#d4ff3a':'#fff'}"/>${i<3?`<path d="M${76+i*72} 88h22" stroke="#fff" stroke-width="3"/>`:''}`).join('')}
+ else if(kind==='stk'){d=[0,1,2,3].map(i=>`<rect x="115" y="${130-i*28}" width="90" height="24" rx="6" fill="${i===3?'#d4ff3a':'#fff'}" fill-opacity="${i===3?1:.85}"/>`).join('')}
+ else{d=`<rect x="70" y="30" width="180" height="120" rx="8" fill="#fff"/><path d="M90 60h120M90 80h140M90 100h100M90 120h130" stroke="#2b2ff5" stroke-width="5" stroke-linecap="round"/>`}
+ return`<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="${bg}"/>${d}${kind==='book'?'':'<circle cx="290" cy="30" r="14" fill="#fff" fill-opacity=".2"/><path d="M286 23v14l11-7z" fill="#fff"/>'}</svg>`}
+const TRUST={rev:['t-rev','shield','Reviewed by a person'],ch:['t-ch','flag',"Creator's chapter mark"],ai:['t-ai','wand','Found by AI, checked'],no:['t-no','clock','Whole video, no exact time verified'],bookno:['t-no','book','Title and chapter only']};
+const INDEX={
+ bstdel:{chips:[['Topic','Binary search trees'],['Sub-question','Deletion, two children'],['Format','Video'],['Level','Intermediate'],['Length','Under 15 min']],res:[
+  {k:'video',th:'bst',title:'BST deletion: all three cases',by:'Sample lecture series · Algorithms, week 6',at:'6:42',len:'14:05',trust:'rev',why:'Covers the two-children case at 6:42. A reviewer watched and tagged it, and lectures in this series helped you before.',stat:'81% of learners passed the check after this moment'},
+  {k:'video',th:'bst2',title:'Deleting nodes, animated',by:'Sample channel · Visual CS',at:'3:15',len:'7:48',trust:'ch',why:'The creator’s own chapter mark reads “Two children: use the successor”. Short and visual, which suits you.',stat:'Short and visual'},
+  {k:'book',th:'book',title:'Deleting from a binary search tree',by:'Sample open textbook · CC BY',at:'§8.4.3, p. 214',trust:'rev',why:'The exact section on the successor swap, with a worked example and a diagram.',stat:'Short excerpts may be quoted with attribution'},
+  {k:'video',th:'bst3',title:'Trees in twenty minutes',by:'Sample university channel',at:'11:58',len:'21:10',trust:'ai',why:'AI watched the frames and found a diagram of the successor swap at 11:58. A second, cheaper check confirmed it.',stat:'Not yet reviewed by a person'},
+  {k:'video',th:'bst',title:'Data structures full course, lecture 9',by:'Sample course playlist',at:null,len:'1:12:30',trust:'no',why:'Matches the topic, but no exact time could be verified, so it is offered as the whole video.',stat:''}]},
+ llins:{chips:[['Topic','Linked lists'],['Sub-question','Insert at a position'],['Format','Any'],['Level','Beginner'],['Length','Under 10 min']],res:[
+  {k:'video',th:'ll',title:'Linked lists: inserting a node',by:'Sample lecture series · Algorithms, week 2',at:'4:05',len:'10:20',trust:'rev',why:'Shows the two pointer changes in the right order at 4:05. It targets your known mistake about prev.next.',stat:'86% passed the check after this moment'},
+  {k:'video',th:'ll',title:'Pointers in pictures',by:'Sample channel · Visual CS',at:'2:30',len:'6:12',trust:'ch',why:'Creator’s chapter “Insert in the middle”. Animated, under 7 minutes.',stat:'Short and visual'},
+  {k:'book',th:'book',title:'Singly linked lists: insertion',by:'Sample open textbook · CC BY',at:'§3.2, p. 71',trust:'rev',why:'Covers inserting at the head, in the middle and at the tail, with code.',stat:'Short excerpts may be quoted with attribution'}]},
+ stk:{chips:[['Topic','Stacks'],['Sub-question','Why last in, first out'],['Format','Any'],['Level','Beginner'],['Length','Under 10 min']],res:[
+  {k:'video',th:'stk',title:'Stacks and LIFO, explained',by:'Sample lecture series · Algorithms, week 3',at:'1:48',len:'9:00',trust:'rev',why:'Explains push and pop with a call-stack example at 1:48.',stat:'79% passed the check after this moment'},
+  {k:'video',th:'stk',title:'Build undo with a stack',by:'Sample channel · Code Workshop',at:'5:20',len:'12:40',trust:'ch',why:'Creator’s chapter “Why undo is a stack”. A real use case.',stat:'Hands-on'},
+  {k:'book',th:'book',title:'Stacks',by:'Sample open textbook · CC BY',at:'§4.1, p. 98',trust:'rev',why:'Defines the stack interface and both array and list versions.',stat:'Short excerpts may be quoted with attribution'}]},
+ avl:{chips:[['Topic','Balanced trees'],['Sub-question','AVL rotations'],['Format','Video'],['Level','Intermediate']],res:[
+  {k:'video',th:'bst',title:'Balanced search trees, lecture 11',by:'Sample course playlist',at:null,len:'48:30',trust:'no',why:'Covers AVL trees, but no exact time is verified yet. Reviewers are tagging this topic for the next index update.',stat:''},
+  {k:'book',th:'book',title:'Balanced trees, chapter 9',by:'Sample paid textbook · linked by title and chapter only',at:'Chapter 9',trust:'bookno',why:'The chapter on AVL trees. Paid books are linked, never copied.',stat:''}]}};
+const NAMES={bstdel:'BST deletion',llins:'Linked list insertion',stk:'Stacks',avl:'AVL rotations',que:'Queues',heap:'Heaps',graph:'Graphs',rec:'Recursion',bt:'Binary trees',arr:'Arrays'};
+
+/* ========== navigator ========== */
+let navRun=0;
+async function search(q,tour){
+ q=String(q||'').trim();if(!q)return;const run=++navRun;
+ go('navigator');$('#navIn').value=q;$('#askIn').value=q;
+ const P=$('#parse'),R=$('#results');P.innerHTML='<span class="verifying"><span class="spin"></span>Understanding your request…</span>';$('#parseBy').textContent='';R.innerHTML='<div class="shim"></div><div class="shim"></div><div class="shim"></div>';
+ let topic=detect(q),chips=INDEX[topic]?.chips,by='Parsed on device (demo)';
+ if(CAP.sample&&!tour){
+  const j=await Promise.race([askJson(`Turn this study request into a structured query. Request: ${JSON.stringify(q)}\nReturn JSON: {"topic": short topic name, "subquestion": short phrase, "format": "Video"|"Book"|"Any", "level": "Beginner"|"Intermediate"|"Advanced", "length": short phrase or "", "concept": one of ${JSON.stringify(Object.keys(NAMES))} or "other"}`),sleep(4000).then(()=>null)]);
+  if(run!==navRun)return;
+  if(j&&j.topic){chips=[['Topic',j.topic],['Sub-question',j.subquestion],['Format',j.format],['Level',j.level],['Length',j.length]].filter(c=>c[1]);if(NAMES[j.concept])topic=j.concept;by='Parsed live by Claude'}
+ }else await sleep(RM?50:550);
+ if(run!==navRun)return;
+ chips=chips||[['Topic',q.length>40?q.slice(0,40)+'…':q],['Format','Any'],['Level','Matched to you']];
+ P.innerHTML=chips.map((c,i)=>`<span class="chip" style="animation-delay:${i*90}ms"><b>${esc(c[0])}</b> ${esc(c[1])}</span>`).join('');
+ $('#parseBy').textContent=`${by}. Widened with related terms from the topic map${topic==='bstdel'?': successor, in-order, subtree':''}.`;
+ await sleep(RM?0:450);if(run!==navRun)return;
+ const set=INDEX[topic];
+ if(!set){R.innerHTML=`<div class="empty"><h3>Nothing verified yet for “${esc(q.length>60?q.slice(0,60)+'…':q)}”</h3><p class="mute" style="margin:8px 0 14px">StudyCompass shows a time or page only when it can verify it. ${topic?`${esc(NAMES[topic])} is on the topic map, and reviewers are tagging moments for it.`:'This topic is not in the pilot index, which covers linked lists, stacks and trees.'}</p><div class="row"><button class="btn" id="askAnyway">${ic('bulb')}Ask the tutor anyway</button>${['bstdel','llins','stk'].map(t=>`<button class="chip" data-t="${t}">${NAMES[t]}</button>`).join('')}</div><p class="note" style="margin-top:10px">The tutor will label its answer “General explanation”, since no source backs it.</p></div>`;
+  $('#askAnyway').onclick=()=>{openLesson(topic||'other');setTimeout(()=>sendChat(q),300)};$$('#results [data-t]').forEach(b=>b.onclick=()=>search(NAMES[b.dataset.t]));return}
+ R.innerHTML='';const n=set.res.length;
+ $('#results').insertAdjacentHTML('beforebegin','');
+ for(let i=0;i<n;i++){
+  const r=set.res[i],t=TRUST[r.trust],el=document.createElement('article');el.className='src'+(i===0?' top1':'');el.style.animationDelay='0ms';
+  el.innerHTML=`<div class="thumb">${thumbSvg(r.th,i)}${r.at&&r.k==='video'?`<span class="ts">${r.at}</span>`:''}</div>
+   <div><h3>${esc(r.title)}</h3><div class="meta"><span>${ic(r.k==='book'?'book':'video','width:16px;height:16px')} ${esc(r.by)}</span>${r.len?`<span>${r.len}</span>`:''}</div>
+   <div class="meta" data-v><span class="verifying"><span class="spin"></span>Verifying location…</span></div>
+   <p class="why">${esc(r.why)}</p></div>
+   <div style="display:grid;gap:8px"><button class="btn sm ghost" data-wrong style="justify-self:end;order:2">${ic('flag','width:16px;height:16px')}This is wrong</button><button class="btn ${i===0?'':'ghost'}" data-open="${i}">${r.k==='book'?ic('book')+`Open ${r.at.split(',')[0]}`:r.at?ic('play')+`Open at ${r.at}`:ic('play')+'Open whole video'}</button></div>`;
+  R.append(el);
+  el.querySelector('[data-open]').onclick=()=>openLesson(topic,{res:i});
+  await sleep(RM?0:380);if(run!==navRun)return;
+  el.querySelector('[data-v]').innerHTML=`<span class="tag ${t[0]}">${ic(t[1])}${t[2]}</span>${r.at?`<b style="color:var(--ink)">${r.k==='book'?esc(r.at):`Verified at ${r.at}`}</b>`:''}${r.stat?`<span>${esc(r.stat)}</span>`:''}`;
+  el.querySelector('[data-wrong]').onclick=()=>toast('Thanks. Sent to the review queue. Fixes update this result for everyone.');
+ }
+ R.insertAdjacentHTML('beforeend',`<p class="note">Sample results from the pilot index. Ranked by topic match, then learning outcomes, then fit for you. Views only break ties.</p>`);
+}
+$('#navForm').onsubmit=e=>{e.preventDefault();search($('#navIn').value)};
+enter.navigator=()=>{if(!$('#results').innerHTML){$('#navIn').value='';$('#results').innerHTML=`<div class="empty"><h3>Try one of these</h3><div class="row" style="margin-top:12px">${SUGS.map(s=>`<button class="chip">${esc(s)}</button>`).join('')}</div></div>`;$$('#results .chip').forEach(b=>b.onclick=()=>search(b.textContent))}};
+
+/* ========== lessons ========== */
+const L={
+ bstdel:{crumb:'Data structures · Trees',title:'BST deletion',visual:'bst',v:{title:'BST deletion: all three cases',meta:'Sample lecture. Opens at the verified moment, 6:42 to 9:10.',start:402,end:550,len:845,ch:[0,95,230,402,550]},
+  caps:[[0,'Today: three ways a node can leave a binary search tree.'],[95,'A leaf is easy: just remove it.'],[230,'One child: link the parent straight to that child.'],[402,'Now the hard case: the node has two children.'],[425,"We can't just remove it, both subtrees need a parent."],[455,'Find the in-order successor: go right once, then left as far as you can.'],[490,"Copy the successor's value into the node we're deleting."],[520,'Then remove the successor. It has at most one child, on the right.'],[550,"Let's practise with a bigger tree."]],
+  book:{title:'§8.4.3 Deleting from a binary search tree',by:'Sample open textbook, chapter 8, p. 214',ex:'“When the node has two children, replace its key with the smallest key in its right subtree, then remove that node.”',lic:'CC BY · short excerpt with attribution'},
+  P:[{id:'S1',lab:'6:42',seek:402,text:"Two-children case: the node can't simply be removed because both subtrees need a parent. Find the in-order successor by going right once, then left as far as possible. Copy the successor's value into the node, then delete the successor, which has at most one child (a right child) that moves up into its place."},{id:'S2',lab:'p. 214',text:'When the node has two children, replace its key with the smallest key in its right subtree, then remove that node. The smallest key in a subtree has no left child, so removing it is the easy case. Using the largest key of the left subtree (the predecessor) also works.'}],
+  chips:['Why the in-order successor?','What if the successor has a right child?','Show me visually','Give me a quick check','Explain like I’m new'],
+  hi:'You’re at the two-children case, 6:42 in the lecture. Ask me anything about it. I cite the video and the book for every claim, and say so when I can’t.'},
+ llins:{crumb:'Data structures · Lists',title:'Linked list insertion',visual:'ll',v:{title:'Linked lists: inserting a node',meta:'Sample lecture. Opens at the verified moment, 4:05 to 6:12.',start:245,end:372,len:620,ch:[0,120,245,372]},
+  caps:[[0,'A linked list is a chain of nodes, each pointing to the next.'],[120,'Walking the list means following next pointers from head.'],[245,'To insert, first walk to the node before the gap. Call it prev.'],[280,"Point the new node at prev's next node first."],[315,'Only then change prev.next to the new node.'],[345,'Do it the other way round and you lose the rest of the list.'],[372,'Inserting at the head is a special case.']],
+  book:{title:'§3.2 Singly linked lists: insertion',by:'Sample open textbook, chapter 3, p. 71',ex:'“Set the new node’s next to prev.next before you set prev.next to the new node.”',lic:'CC BY · short excerpt with attribution'},
+  P:[{id:'S1',lab:'4:05',seek:245,text:"To insert at a position, walk to the node before it (prev). First set node.next = prev.next, then set prev.next = node. Doing it in the other order loses the rest of the list."},{id:'S2',lab:'p. 71',text:'Insertion at the head sets node.next = head and then head = node. Insertion takes constant time once prev is found, but finding prev takes linear time.'}],
+  chips:['Why does the order of the two pointer changes matter?','What about inserting at the head?','Show me visually','Give me a quick check'],
+  hi:'You’re at the insertion moment, 4:05 in the lecture. Memory says the order of the two pointer changes tripped you up before, so let’s nail it.'},
+ stk:{crumb:'Data structures · Stacks',title:'Stacks',visual:'stk',v:{title:'Stacks and LIFO, explained',meta:'Sample lecture. Opens at the verified moment, 1:48 to 3:50.',start:108,end:230,len:540,ch:[0,108,230]},
+  caps:[[0,'A stack is like a pile of plates.'],[108,'Push puts a value on top. Pop takes the top one off.'],[150,'The last value in is the first one out. That is LIFO.'],[190,'Your browser’s back button and undo both use a stack.'],[230,'Next: building a stack with an array.']],
+  book:{title:'§4.1 Stacks',by:'Sample open textbook, chapter 4, p. 98',ex:'“A stack supports push, pop and peek, each in constant time.”',lic:'CC BY · short excerpt with attribution'},
+  P:[{id:'S1',lab:'1:48',seek:108,text:'Push adds a value to the top; pop removes the top value. The last value pushed is the first popped (LIFO). Undo and the call stack are examples.'},{id:'S2',lab:'p. 98',text:'A stack supports push, pop and peek in constant time, with either an array or a linked list underneath.'}],
+  chips:['Why is it last in, first out?','Where are stacks used in real code?','Show me visually','Give me a quick check'],
+  hi:'You’re at 1:48, where push and pop are introduced. Ask away.'}};
+const GEN={crumb:'Data structures',title:'',visual:null,P:[],chips:['Explain it simply','Give me an example','What should I learn first?'],hi:'There’s no verified moment for this topic yet, so my answers will be labelled “General explanation”.'};
+const lessonOf=t=>L[t]||{...GEN,title:NAMES[t]||'Your question'};
+let LT='bstdel';const HIST={};
+const PL={t:402,play:false,raf:0,last:0};
+function openLesson(topic,o={}){
+ LT=topic;S.topic=topic;save();const l=lessonOf(topic);
+ go('lesson');
+ $('#lesCrumb').textContent=l.crumb;$('#lesTitle').textContent=l.title;
+ const has=!!l.v;$('.player').hidden=!has;
+ if(has){PL.t=o.t??l.v.start;$('#vidTitle').textContent=l.v.title;$('#vidMeta').textContent=l.v.meta+' The real app plays the official YouTube embed at this time.';
+  $('#tlSeg').style.left=l.v.start/l.v.len*100+'%';$('#tlSeg').style.width=(l.v.end-l.v.start)/l.v.len*100+'%';
+  $$('#tl .chm').forEach(x=>x.remove());l.v.ch.forEach(c=>{const m=document.createElement('i');m.className='chm';m.style.left=c/l.v.len*100+'%';$('#tl').append(m)});
+  $('#tl').setAttribute('aria-valuemax',l.v.len);pause();drawPlayer()}
+ $('#bookCard').innerHTML=l.book?`<div class="cardh"><h3>${ic('book')}${esc(l.book.title)}</h3><span class="tag t-rev">${ic('shield')}Reviewed</span></div><p class="mute">${esc(l.book.by)}</p><blockquote style="margin:12px 0;padding:12px 16px;border-radius:12px;background:var(--bg2);font-size:17px">${esc(l.book.ex)}</blockquote><div class="row" style="justify-content:space-between"><span class="note">${esc(l.book.lic)}</span><a class="btn sm ghost" href="#lesson" onclick="return false">${ic('book','width:16px;height:16px')}Open on publisher site</a></div>`:`<h3>No verified moment yet</h3><p class="mute" style="margin-top:6px">StudyCompass shows a time or page only when it can verify it. Reviewers are tagging ${esc(l.title)} now. Meanwhile the tutor can give a general explanation.</p>`;
+ if(!HIST[topic])HIST[topic]=[{role:'assistant',text:l.hi,local:true}];
+ renderChat();
+ $('#qchips').innerHTML=l.chips.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('');$$('#qchips .chip').forEach(b=>b.onclick=()=>sendChat(b.textContent));
+}
+enter.lesson=()=>{if(!$('#msgs').children.length)openLesson(S.topic in L?S.topic:'bstdel')};
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function drawPlayer(){const l=lessonOf(LT);if(!l.v)return;const p=PL.t/l.v.len*100;$('#tlPos').style.width=p+'%';$('#tlKnob').style.left=p+'%';$('#tmLbl').textContent=`${mmss(PL.t)} / ${mmss(l.v.len)}`;$('#tl').setAttribute('aria-valuenow',Math.round(PL.t));$('#tl').setAttribute('aria-valuetext',mmss(PL.t));
+ let ci=0;l.caps.forEach((c,i)=>{if(PL.t>=c[0])ci=i});$('#capLine').textContent=l.caps[ci][1];drawLecture(l,ci)}
+function drawLecture(l,ci){
+ if(drawLecture.k===LT+ci)return;drawLecture.k=LT+ci;const s=$('#lecSvg');let d='';
+ const slide=(t)=>`<rect x="40" y="28" width="560" height="300" rx="14" fill="#f6f6f1"/><text x="70" y="70" font-family="Space Grotesk,sans-serif" font-size="24" font-weight="700" fill="#14154a">${esc(t)}</text>`;
+ if(l.visual==='bst'){
+  const ph=Math.max(0,ci-3);const N={50:[320,120],30:[210,185],70:[430,185],20:[150,250],40:[270,250],60:[380,250],80:[490,250],65:[420,305]};
+  let vals={...Object.fromEntries(Object.keys(N).map(k=>[k,k]))},E=[[50,30],[50,70],[30,20],[30,40],[70,60],[70,80],[60,65]],hl={};
+  if(ph===1)hl[50]='#ffb27a';if(ph===2){hl[50]='#ffb27a';hl[70]='#c9cbff';hl[60]='#d4ff3a'}if(ph===3){vals[50]='60';hl[50]='#d4ff3a';hl[60]='#c9cbff'}
+  if(ph>=4){vals[50]='60';delete vals[60];N[65]=[380,250];E=[[50,30],[50,70],[30,20],[30,40],[70,65],[70,80]];hl[65]='#d4ff3a'}
+  d=slide(ci<3?'Deleting from a BST':'Case 3: two children')+E.map(([a,b])=>`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" stroke="#14154a" stroke-width="3"/>`).join('')+Object.keys(vals).map(k=>`<circle cx="${N[k][0]}" cy="${N[k][1]}" r="22" fill="${hl[k]||'#fff'}" stroke="#14154a" stroke-width="3"/><text x="${N[k][0]}" y="${N[k][1]+6}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="17" fill="#14154a">${vals[k]}</text>`).join('');
+ }else if(l.visual==='ll'){
+  const ph=Math.max(0,ci-2),xs=[90,220,350,480];
+  d=slide(ci<2?'Linked lists':'Insert 10 after 8')+[3,8,12,20].map((v,i)=>`<rect x="${xs[i]}" y="140" width="70" height="50" rx="10" fill="${ph>=0&&ci>=2&&i===1?'#d4ff3a':'#fff'}" stroke="#14154a" stroke-width="3"/><text x="${xs[i]+35}" y="172" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="20" fill="#14154a">${v}</text>${i<3&&!(ph>=2&&i===1)?`<path d="M${xs[i]+70} 165h58" stroke="#14154a" stroke-width="3" marker-end="url(#lah)"/>`:''}`).join('')+
+  (ci>=2?`<rect x="285" y="245" width="70" height="50" rx="10" fill="#2b2ff5"/><text x="320" y="277" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="20" fill="#fff">10</text>`:'')+
+  (ph>=1?`<path d="M355 262 C 400 250, 390 210, 380 192" stroke="#2b2ff5" stroke-width="3" fill="none" marker-end="url(#lah)"/>`:'')+(ph>=2?`<path d="M260 190 C 262 230, 270 255, 283 262" stroke="#2b2ff5" stroke-width="3" fill="none" marker-end="url(#lah)"/>`:'')+(ph===3?`<text x="440" y="300" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#c4262e">Wrong order loses 12 and 20</text>`:'');
+ }else{
+  const n=Math.min(4,1+Math.max(0,ci));d=slide('Push and pop')+Array.from({length:n},(_,i)=>`<rect x="250" y="${270-i*48}" width="140" height="40" rx="8" fill="${i===n-1?'#d4ff3a':'#fff'}" stroke="#14154a" stroke-width="3"/><text x="320" y="${297-i*48}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="18" fill="#14154a">${[3,7,9,4][i]}</text>`).join('')+`<text x="420" y="${297-(n-1)*48}" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#2b2ff5">top</text>`}
+ s.innerHTML=`<defs><marker id="lah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14154a"/></marker></defs><rect width="640" height="360" fill="#14154a"/>${d}<circle cx="590" cy="318" r="26" fill="#2b2ff5" stroke="#fff" stroke-width="3"/><circle cx="590" cy="310" r="8" fill="#fff"/><path d="M576 334a14 12 0 0 1 28 0" fill="#fff"/>`;
+}
+function tick(ts){const l=lessonOf(LT);if(!PL.play||!l.v)return;if(PL.last)PL.t=Math.min(l.v.len,PL.t+(ts-PL.last)/1000);PL.last=ts;drawPlayer();if(PL.t>=l.v.len)return pause();PL.raf=requestAnimationFrame(tick)}
+function play(){if(cur!=='lesson')return;PL.play=true;PL.last=0;$('#ppBtn').innerHTML=ic('pause');$('#ppBtn').setAttribute('aria-label','Pause');PL.raf=requestAnimationFrame(tick)}
+function pause(){PL.play=false;cancelAnimationFrame(PL.raf);$('#ppBtn').innerHTML=ic('play');$('#ppBtn').setAttribute('aria-label','Play')}
+$('#ppBtn').onclick=()=>PL.play?pause():play();
+const seek=t=>{const l=lessonOf(LT);if(!l.v)return;PL.t=Math.max(0,Math.min(l.v.len,t));drawPlayer()};
+$('#tl').onclick=e=>{const r=$('#tl').getBoundingClientRect();seek((e.clientX-r.left)/r.width*lessonOf(LT).v.len)};
+$('#tl').onkeydown=e=>{if(e.key==='ArrowRight'){seek(PL.t+5);e.preventDefault()}if(e.key==='ArrowLeft'){seek(PL.t-5);e.preventDefault()}};
+$$('[data-rm]').forEach(b=>b.onclick=()=>{$('#rightMoment').innerHTML=b.dataset.rm==='yes'?'<span>Thanks. Your confirmation strengthens this moment in the index.</span>':'<span>Thanks. A reviewer will look at this moment.</span>'});
+addEventListener('hashchange',()=>{if(location.hash!=='#lesson')pause()});
+
+/* ========== chat ========== */
+const MOCK={
+ bstdel:[[/right child|65/i,"The successor never has a left child, because it is the leftmost node of the right subtree [S2]. It can have a **right child**, and that child simply moves up into the successor's old place [S1].\n\nExample: delete 50 from a tree where the successor 60 has a right child 65. Copy 60 into the root, then 65 takes 60's old spot as 70's left child [S1].\n\nQuick check: why can't the successor have a left child?"],
+  [/new|simple|like i|eli5/i,"Think of a BST as a sorted list folded into branches [G]. To remove a node with two children, someone has to take its seat without breaking the order. The best candidate is the next value in sorted order, the **in-order successor** [S2]. Copy that value in, then remove the successor from where it was. That part is easy because it has at most one child [S1].\n\nQuick check: in the sorted order 20, 30, 40, 50, 60, 70, what comes right after 50?"],
+  [/successor|why/i,"Because the in-order successor is the **smallest value bigger than the node** [S2]. Putting it in the node's place keeps every key on the left smaller and every key on the right bigger, so the tree is still a valid BST [S1].\n\nExample: deleting 50 from 50, 30, 70, 60, 80. Go right to 70, then left to 60. Copy 60 into the root, then remove the old 60 [S1]. The largest value on the left, the predecessor, works too [S2].\n\nQuick check: if 60 had a right child 65, where would 65 end up?"],
+  [/.*/,"Short version: find the node. If it has two children, copy in the value of its in-order successor, then delete the successor [S1]. The successor is the smallest key in the right subtree, so it has no left child and is easy to remove [S2].\n\nQuick check: what are the other two cases, and how is each handled?"]],
+ llins:[[/order|matter|why/i,"Because `prev.next` is your only link to the rest of the list [S1]. If you set `prev.next = node` first, nothing points to 12 any more, so 12 and everything after it is lost [S1].\n\nSo: first `node.next = prev.next`, then `prev.next = node` [S1]. Once prev is found this takes constant time [S2].\n\nQuick check: inserting 10 after 8 in 3 → 8 → 12, what does `node.next` point to after the first step?"],
+  [/head/i,"At the head there is no prev. Set `node.next = head`, then `head = node` [S2]. Same rule as before: link the new node to the rest first, then make something point to it [S1].\n\nQuick check: what goes wrong if you set `head = node` first?"],
+  [/.*/,"Walk to the node before the gap (prev). Then two pointer changes, in this order: `node.next = prev.next`, then `prev.next = node` [S1]. Finding prev is linear time; the insert itself is constant [S2].\n\nQuick check: which of the two lines must come first?"]],
+ stk:[[/real|used|code/i,"Undo in editors and the browser's back button both keep a stack of past states [S1]. Your program's call stack works the same way: each function call is pushed and popped when it returns [S1]. Compilers also use stacks to match brackets [G].\n\nQuick check: you type A, B, C and press undo twice. What is left?"],
+  [/.*/,"A stack only lets you touch the top. Push puts a value on top and pop takes the top one off, so the last value in is the first one out [S1]. Each operation is constant time [S2].\n\nQuick check: push 3, push 7, pop, push 9. What is on top?"]],
+ other:[[/.*/,"Here’s a general explanation, not tied to a verified source yet [G]. Start from the definition, then trace one tiny example by hand, then try a slightly harder one [G]. I can’t verify specific facts for this topic until reviewers add it to the index.\n\nQuick check: can you name the key operation this topic is about?"]]};
+function memSummary(){if(!S.memOn)return'Memory is off. Do not personalise.';const m=S.memory.map(x=>`${x.k}: ${x.v}`).join('; ');return`${m}. Mastery of this concept: ${Math.round((S.mastery[LT]??.3)*100)}%.`}
+function fmt(raw,l){
+ const ok=new Set(l.P.map(p=>p.lab));let removed=0;
+ let t=raw.replace(/\b(\d{1,2}:\d{2})\b/g,m=>ok.has(m)?m:(removed++,'')).replace(/\b(p\.|page)\s?\d+/gi,m=>ok.has(m.replace(/^page\s?/i,'p. '))?m:(removed++,''));
+ t=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ t=t.replace(/\[(S\d)\]/g,(m,id)=>{const p=l.P.find(x=>x.id===id);return p?`<button class="cite" data-s="${id}" aria-label="Source ${id}, ${p.lab}">${p.lab}</button>`:'<span class="cite g">Not verified</span>'}).replace(/\[G\]/g,'<span class="cite g">General</span>');
+ const html=t.split(/\n{2,}/).map(par=>{if(/^\s*[-•] /m.test(par))return'<ul>'+par.split('\n').map(x=>`<li>${x.replace(/^\s*[-•] /,'')}</li>`).join('')+'</ul>';if(/^Quick check:/i.test(par))return`<p style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)"><b>Quick check</b>${par.replace(/^Quick check:/i,'')}</p>`;return`<p>${par.replace(/\n/g,'<br>')}</p>`}).join('');
+ return{html,removed,src:/\[S\d\]/.test(raw),gen:/\[G\]/.test(raw)}}
+const plain=s=>s.replace(/\[(S\d|G)\]/g,'').replace(/\*\*|`/g,'').replace(/Quick check:/i,'Quick check.');
+function renderChat(){const l=lessonOf(LT),box=$('#msgs');box.innerHTML=HIST[LT].map((m,i)=>msgHtml(m,i,l)).join('');bindMsgs();box.scrollTop=box.scrollHeight}
+function msgHtml(m,i,l){
+ if(m.role==='user')return`<div class="m u">${esc(m.text)}</div>`;
+ if(m.pending&&!m.text)return`<div class="m a" id="mm${i}"><div class="bub"><span class="typing" aria-label="Tutor is typing"><i></i><i></i><i></i></span></div></div>`;
+ const f=fmt(m.text,l);const tags=m.local?'':(f.src?`<span class="tag t-rev">${ic('shield')}From your source</span>`:'')+(f.gen?`<span class="tag t-gen">General explanation</span>`:'')+(!f.src&&!f.gen?`<span class="tag t-no">Not verified</span>`:'');
+ return`<div class="m a" id="mm${i}"><div class="bub">${f.html}</div>${f.removed?`<p class="removed">${f.removed} unverified time or page removed before you saw it.</p>`:''}${m.pending?'':`<div class="mact">${tags}${m.live?'<span class="note">Live · Claude</span>':''}${!m.local?`${CAP.tts?`<button data-say="${i}">${ic('speaker')}Listen</button>`:''}${l.visual?`<button data-vis>${ic('nodes')}Show visually</button>`:''}<button data-bad>${ic('flag')}This is wrong</button>`:''}${m.btn?`<button data-go="${m.btn[1]}">${ic('arrow')}${m.btn[0]}</button>`:''}</div>`}</div>`}
+function bindMsgs(){const l=lessonOf(LT);
+ $$('#msgs .cite[data-s]').forEach(b=>b.onclick=()=>{const p=l.P.find(x=>x.id===b.dataset.s);if(p.seek!=null){seek(p.seek);play();$('.player').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}else{const c=$('#bookCard');c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});c.animate?.([{outline:'3px solid var(--lime)'},{outline:'3px solid transparent'}],{duration:1600})}});
+ $$('#msgs [data-say]').forEach(b=>b.onclick=()=>speak(plain(HIST[LT][+b.dataset.say].text)));
+ $$('#msgs [data-vis]').forEach(b=>b.onclick=()=>openSandbox(l.visual));
+ $$('#msgs [data-bad]').forEach(b=>b.onclick=()=>{b.textContent='Sent to review';b.disabled=true;toast('Thanks. A reviewer will check this answer.')});
+ $$('#msgs [data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;g==='check'?startCheck(LT in L?LT:'bstdel'):openSandbox(l.visual)})}
+let busy=false;
+async function sendChat(text,forceMock){
+ text=String(text).trim();if(!text||busy)return;const l=lessonOf(LT),H=HIST[LT];
+ H.push({role:'user',text});$('#chatIn').value='';
+ if(/show me visually|visual|animate/i.test(text)&&l.visual){H.push({role:'assistant',text:'Here it is as a step-by-step animation of the real algorithm. I’ll pause before each key step so you can predict it first.',btn:['Open the visual','vis'],local:true});renderChat();return}
+ if(/quick check|quiz|test me/i.test(text)){H.push({role:'assistant',text:'Five quick questions, one at a time, with hints before answers. Your mistakes go to memory so I can re-teach just those.',btn:['Start the check','check'],local:true});renderChat();return}
+ const m={role:'assistant',text:'',pending:true};H.push(m);renderChat();busy=true;
+ let res=null;
+ if(CAP.sample&&!forceMock){
+  const prev=H.slice(0,-2).filter(x=>!x.local).slice(-6).map(x=>({role:x.role,content:x.text}));while(prev.length&&prev[0].role!=='user')prev.shift();
+  const instr=`You are the StudyCompass tutor for a learner aged 16 to 25 studying data structures. Topic: ${l.title}.\nAnswer first, in at most 110 words of plain language, with a tiny worked example when it helps. Then end with one short check question on its own line starting "Quick check:".\nCitations: after each sentence a source below supports, write [S1] or [S2]. After sentences that rely only on general knowledge, write [G]. Never write a timestamp or page number yourself; cite by id only. If you can't verify something, say "I can't verify this". Use **bold** at most twice, `+"`code`"+` for code, no headings. If the request is off-topic or unsafe, steer back to studying kindly.\nLearner memory (this topic only): ${memSummary()}\nSources:\n${l.P.map(p=>`[${p.id}] ${p.text}`).join('\n')||'(none: label everything [G])'}`;
+  res=await ask([...prev,{role:'user',content:instr+'\n\nLearner: '+text}],{onText:({text:t})=>{m.text=t;const el=$('#mm'+(H.length-1));if(el&&cur==='lesson'){el.outerHTML=msgHtml(m,H.length-1,l);const b=$('#msgs');b.scrollTop=b.scrollHeight}}});
+  if(res){m.text=res.text;m.live=true}
+ }
+ if(!res){const bank=MOCK[LT]||MOCK.other,ans=bank.find(([re])=>re.test(text))[1];await sleep(RM?0:350);
+  for(let i=0;i<=ans.length;i+=4){m.text=ans.slice(0,i);const el=$('#mm'+(H.length-1));if(el){el.outerHTML=msgHtml(m,H.length-1,l);const b=$('#msgs');b.scrollTop=b.scrollHeight}if(!RM)await sleep(12)}m.text=ans}
+ m.pending=false;busy=false;renderChat();
+ if($('#readAloud').getAttribute('aria-pressed')==='true')speak(plain(m.text));
+}
+$('#chatForm').onsubmit=e=>{e.preventDefault();sendChat($('#chatIn').value)};
+$('#chatIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat($('#chatIn').value)}};
+$('#chatIn').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'};
+$('#readAloud').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+function liveUi(){const on=!!CAP.sample;const b=$('#liveBadge');b.classList.toggle('on',on);b.querySelector('span').textContent=on?'Live tutor':'Demo answers';
+ $('#readAloud').hidden=!CAP.tts;$('#askMic').hidden=$('#chatMic').hidden=!CAP.dict}
+onCap.push(liveUi);
+function dictInto(btn,el,done){if(!CAP.dict)return;const d=CAP.dict;let base=el.value?el.value+' ':'';
+ if(btn.classList.contains('rec')){d.stop().catch(()=>{});return}
+ d.onPartial(({text})=>{el.value=base+text});d.onFinal(({text})=>{base+=text+' ';el.value=base});
+ d.onState(({state})=>{btn.classList.toggle('rec',state==='listening');if(state==='idle'&&btn.dataset.was==='1'){btn.dataset.was='';done?.(el.value.trim())}if(state==='listening')btn.dataset.was='1'});
+ d.start().catch(e=>{if(e?.code==='not_granted'){CAP.dict=null;liveUi()}})}
+$('#askMic').onclick=e=>dictInto(e.currentTarget,$('#askIn'),v=>v&&search(v));
+$('#chatMic').onclick=e=>dictInto(e.currentTarget,$('#chatIn'));
+
+/* ========== voice tutor ========== */
+function openVoice(){
+ const o=overlay(`<div class="vbox"><h2 style="color:#fff">Talk it through</h2><p class="note" style="margin-top:6px">A study partner you can interrupt. Topic: ${esc(lessonOf(S.topic).title)}.</p><div class="orb" id="orb"><b></b><i></i></div><p id="vState" aria-live="polite" style="font-weight:600">${CAP.dict?'Tap the button and ask a question.':'Type a question below.'}</p><div class="vlog" id="vLog"></div>
+ ${CAP.dict?`<button class="btn lime" id="vTalk" style="width:100%;min-height:52px">${ic('mic')}Start talking</button>`:''}
+ <form id="vForm" class="row" style="margin-top:10px;flex-wrap:nowrap"><label class="sr" for="vIn">Type to the tutor</label><input id="vIn" placeholder="Or type here…" autocomplete="off"><button class="btn" style="flex:none">Send</button></form>
+ <p class="note" style="margin-top:12px">${CAP.tts?'Answers are spoken aloud and shown here.':'Voice output isn’t available here, so answers appear as text.'}${CAP.dict?'':' Voice input works in Chrome and the Claude desktop app.'}</p>
+ <button class="btn ghost" style="margin-top:12px;color:#fff;border-color:rgb(255 255 255/.3)" id="vClose">Close</button></div>`,'voice');
+ const orb=$('#orb'),st=$('#vState'),log=$('#vLog');let said='';
+ const setS=(c,t)=>{orb.className='orb '+c;st.textContent=t};
+ const add=(t,u)=>{const p=document.createElement('p');p.className=u?'u':'';p.textContent=t;log.append(p);log.scrollTop=log.scrollHeight;return p};
+ const answer=async q=>{if(!q)return;add(q,1);setS('thinking','Thinking…');const tp=lessonOf(S.topic);LT=S.topic;
+  let r=CAP.sample?await ask(`You are StudyCompass's voice tutor. Speak naturally in at most 60 words, no lists, no markdown, no citations. Topic: ${tp.title}. Facts you may rely on: ${tp.P.map(p=>p.text).join(' ')}. Learner memory: ${memSummary()} End with one short question back to the learner.\n\nLearner said: ${q}`,{modelTier:'quick'}):null;
+  let a=r?.text||plain((MOCK[S.topic]||MOCK.other).find(([re])=>re.test(q))[1]);
+  const p=add('',0);if(CAP.tts){setS('speaking','Speaking… tap to interrupt');p.textContent=a;await speak(a)}else{for(let i=0;i<=a.length;i+=5){p.textContent=a.slice(0,i);if(!RM)await sleep(14)}}
+  if(orb.isConnected)setS('','Your turn.')};
+ $('#vForm').onsubmit=e=>{e.preventDefault();const v=$('#vIn').value.trim();$('#vIn').value='';answer(v)};
+ $('#vClose').onclick=()=>{CAP.tts?.stop?.();CAP.dict?.stop?.().catch(()=>{});closeOv()};
+ const tb=$('#vTalk');if(tb){const d=CAP.dict;tb.onclick=()=>{CAP.tts?.stop?.();if(orb.classList.contains('listening')){d.stop().catch(()=>{});return}said='';
+  d.onPartial(({text})=>{st.textContent='“'+text+'”'});d.onFinal(({text})=>{said+=text+' '});
+  d.onState(({state})=>{if(state==='listening'){setS('listening','Listening… tap again when you’re done');tb.innerHTML=ic('stop')+'Done'}else{tb.innerHTML=ic('mic')+'Start talking';if(said.trim())answer(said.trim());else if(orb.isConnected)setS('','Didn’t catch that. Try again.');said=''}});
+  d.start().catch(()=>setS('','Microphone not available. Type instead.'))};tb.focus()}else $('#vIn').focus();
+}
+$('#voiceBtn').onclick=openVoice;
+
+/* ========== visual sandbox ========== */
+const CODE={
+ ll:['<span class="k">node</span> = new Node(v)','<span class="k">prev</span> = head  <span style="opacity:.6">// walk to pos-1</span>','node.next = prev.next','prev.next = node'],
+ ll0:['<span class="k">node</span> = new Node(v)','node.next = head','head = node'],
+ pip:['<span class="k">node</span> = new Node(10)','<span class="k">prev</span> = head; prev = prev.next','prev.next = node      <span style="opacity:.6">// Pip</span>','node.next = prev.next <span style="opacity:.6">// Pip</span>'],
+ bst:['<span class="k">node</span> = find(root, key)','if node has two children:','    s = min(node.right)','    node.key = s.key','    remove s, linking s.right up','else: link parent to the only child'],
+ stk:['push(x)  <span style="opacity:.6">// x goes on top</span>','pop()    <span style="opacity:.6">// take the top off</span>','peek()   <span style="opacity:.6">// look at the top</span>']};
+const num=s=>String(s).split(/[\s,;]+/).map(Number).filter(n=>Number.isFinite(n)&&String(n).length<5);
+function llSteps(vals,v,pos,pip){
+ const n=vals.length,ids=vals.map((_,i)=>'n'+i),X=i=>70+i*120,Y=90;
+ const base=(extra={})=>({shape:'rect',nodes:vals.map((x,i)=>({id:ids[i],v:x,x:X(i),y:Y,c:extra[ids[i]]||''})),edges:ids.map((id,i)=>({a:id,b:ids[i+1]||'null'})),ptrs:[{n:'head',id:'n0'}]});
+ const nw={id:'nw',v,x:X(Math.max(pos,.5)-.5),y:Y+130,c:'new'};
+ const st=[];const push=(s,cap,line,ask)=>st.push({...s,cap,line,ask});
+ let s=base();push(s,`Your list: ${vals.join(' → ')}. head points to ${vals[0]}.`,-1);
+ s=base();s.nodes.push({...nw});s.edges.push({a:'nw',b:'null'});push(s,`Create a node holding ${v}. Its next is null for now.`,0);
+ if(pos===0&&!pip){
+  const s2=structuredClone(s);s2.edges=s2.edges.filter(e=>e.a!=='nw');s2.edges.push({a:'nw',b:'n0',c:'hot'});
+  push(s2,`node.next = head. The new node points to ${vals[0]}, so nothing is lost.`,1,{q:'Which pointer should change first?',o:['node.next = head','head = node'],ok:0,why:'Link the new node to the list first. If head moved first, nothing would point to the old first node.'});
+  const s3=structuredClone(s2);s3.ptrs=[{n:'head',id:'nw'}];push(s3,`head = node. ${v} is now the first node.`,2,{q:'What should head point to now?',o:[`The new node, ${v}`,`${vals[0]}, as before`,'null'],ok:0,why:'The new node is the first node, so head must point to it.'});
+  const f={shape:'rect',nodes:[{id:'nw',v,x:X(0),y:Y,c:'new'},...vals.map((x,i)=>({id:ids[i],v:x,x:X(i+1),y:Y,c:''}))],edges:[{a:'nw',b:'n0'},...ids.map((id,i)=>({a:id,b:ids[i+1]||'null'}))],ptrs:[{n:'head',id:'nw'}]};
+  push(f,`Done: ${[v,...vals].join(' → ')}.`,-1);return st}
+ let p=0;const withPrev=(k)=>{const q=structuredClone(s);q.nodes.forEach(x=>{if(x.id===ids[k])x.c='cur'});q.ptrs=[{n:'head',id:'n0'},{n:'prev',id:ids[k],dx:k===0?40:0}];return q};
+ push(withPrev(0),`prev starts at head, ${vals[0]}.`,1);
+ for(p=1;p<pos;p++)push(withPrev(p),`prev = prev.next. prev is now ${vals[p]}.`,1,p===pos-1&&!pip?{q:`Insert at position ${pos}. Where should prev stop?`,o:[`At ${vals[pos-1]}, the node before the gap`,`At ${vals[pos]??'the end'}`,`At ${vals[0]}, the head`],ok:0,why:'prev must be the node just before the new one, because its next pointer is the one that changes.'}:null);
+ const P=ids[pos-1],A=ids[pos]||'null';
+ if(!pip){
+  let a=withPrev(pos-1);a.edges=a.edges.filter(e=>e.a!=='nw');a.edges.push({a:'nw',b:A,c:'hot'});
+  push(a,`node.next = prev.next. ${v} now points to ${vals[pos]??'null'}. The rest of the list is safe.`,2,{q:`Where should the new node's next point?`,o:[`${vals[pos]??'null'}, the node after prev`,`${vals[pos-1]}, prev itself`,'null'],ok:0,why:'Point the new node at the rest of the list first, so nothing gets lost.'});
+  let b=structuredClone(a);b.edges=b.edges.filter(e=>e.a!==P);b.edges.push({a:P,b:'nw',c:'hot'});b.edges.forEach(e=>{if(e.a==='nw')e.c=''});
+  push(b,`prev.next = node. ${vals[pos-1]} now points to ${v}.`,3,{q:`Now, what should prev.next (${vals[pos-1]}) point to?`,o:[`The new node, ${v}`,`${vals[pos]??'null'}, as before`,'head'],ok:0,why:'prev must now lead into the new node, which already leads to the rest.'});
+  const order=[...ids.slice(0,pos),'nw',...ids.slice(pos)],valOf=id=>id==='nw'?v:vals[+id.slice(1)];
+  push({shape:'rect',nodes:order.map((id,i)=>({id,v:valOf(id),x:X(i),y:Y,c:id==='nw'?'new':''})),edges:order.map((id,i)=>({a:id,b:order[i+1]||'null'})),ptrs:[{n:'head',id:order[0]}]},`Done: ${order.map(valOf).join(' → ')}. Two pointer changes, in the right order.`,-1);
+ }else{
+  let a=withPrev(pos-1);a.edges=a.edges.filter(e=>e.a!==P);a.edges.push({a:P,b:'nw',c:'hot'});a.nodes.forEach(x=>{if(+x.id.slice(1)>=pos&&x.id!=='nw')x.c='gone'});a.edges.forEach(e=>{if(e.a!==P&&e.a!=='nw'&&+e.a.slice(1)>=pos)e.c='bad'});
+  push(a,`Pip: prev.next = node. Now nothing points to ${vals[pos]}. ${vals.slice(pos).join(' and ')} just became unreachable.`,2);
+  let b=structuredClone(a);b.edges=b.edges.filter(e=>e.a!=='nw');b.edges.push({a:'nw',b:'nw',c:'bad'});
+  push(b,`Pip: node.next = prev.next. But prev.next is the new node now, so ${v} points to itself.`,3);
+  const c=structuredClone(b);push(c,`Right. Pip changed prev.next too early. The fix: node.next = prev.next first, then prev.next = node.`,2,{q:"Which of Pip's steps went wrong?",o:[`Walking prev to ${vals[pos-1]}`,'Setting prev.next = node before linking the new node','Creating the node'],ok:1,why:`Setting prev.next first cut the only link to ${vals[pos]}. Pip should have pointed the new node at ${vals[pos]} first.`,teach:true});
+ }
+ return st}
+function _unused(E){const seen=new Set();return E.filter(e=>{const k=e.a;if(k==='nw'){if(seen.has(k))return false;seen.add(k)}return true}).filter((e,i,arr)=>!(e.a==='nw'&&e.b==='null'&&arr.some(f=>f.a==='nw'&&f.b!=='null')))}
+
+function bstSteps(vals,key){
+ const T={},ins=v=>{const id='b'+v;if(T[id])return;T[id]={id,v,l:null,r:null};if(!ins.root){ins.root=id;return}let c=ins.root;for(;;){const n=T[c];if(v<n.v){if(!n.l){n.l=id;return}c=n.l}else{if(!n.r){n.r=id;return}c=n.r}}};
+ ins.root=null;vals.forEach(ins);let root=ins.root;
+ const scene=(tree,rt,hl={},ptrs=[])=>{const out=[],E=[];let i=0;const walk=(id,d)=>{if(!id)return;const n=tree[id];walk(n.l,d+1);out.push({id,v:n.v,x:50+(i++)*66,y:60+d*86,c:hl[id]||''});walk(n.r,d+1);if(n.l)E.push({a:id,b:n.l});if(n.r)E.push({a:id,b:n.r})};walk(rt,0);return{shape:'circle',nodes:out,edges:E,ptrs}};
+ const st=[],push=(s,cap,line,ask)=>st.push({...s,cap,line,ask});
+ push(scene(T,root),`Your tree. Delete ${key}.`,-1);
+ let c=root,par=null,path={};
+ while(c){const n=T[c];path[c]='vis';if(key===n.v){push(scene(T,root,{...path,[c]:'hit'}),`${key} = ${n.v}. Found it.`,0);break}
+  push(scene(T,root,{...path,[c]:'cur'}),`${key} ${key<n.v?'<':'>'} ${n.v}, so go ${key<n.v?'left':'right'}.`,0);par=c;c=key<n.v?n.l:n.r}
+ if(!c){push(scene(T,root),`${key} isn't in the tree. Nothing to delete.`,-1);return st}
+ const N=T[c],kids=(N.l?1:0)+(N.r?1:0);
+ const caseAsk={q:`${key} has ${kids===0?'no':kids===1?'one':'two'} child${kids===1?'':'ren'}. Which case is this?`,o:['Leaf: just remove it','One child: link the parent to that child','Two children: use the in-order successor'],ok:kids,why:['A leaf has nothing hanging below it, so it can simply go.','The only child can move up and take its place.','Both subtrees need a parent, so another value must take the seat.'][kids]};
+ const relink=(p,from,to)=>{if(!p){root=to;return}if(T[p].l===from)T[p].l=to;else T[p].r=to};
+ if(kids<2){const child=N.l||N.r;push(scene(T,root,{[c]:'hit',...(child?{[child]:'cur'}:{})}),kids?`One child: ${T[child].v} will move up into ${key}'s place.`:`A leaf: ${key} can just be removed.`,5,caseAsk);
+  relink(par,c,child);delete T[c];push(scene(T,root),`Done. ${kids?`${T[child].v} took ${key}'s place.`:`${key} is gone.`} The tree is still a valid BST.`,-1);return st}
+ push(scene(T,root,{[c]:'hit'}),`Two children. Neither subtree can be dropped, so a replacement value is needed.`,1,caseAsk);
+ let s=N.r,sp=c;const walkHl={[c]:'hit'};walkHl[s]='vis';
+ const succ=(()=>{let x=N.r;while(T[x].l)x=T[x].l;return x})();
+ const opts=[`${T[succ].v}, the smallest value in the right subtree`];const alt=[N.r!==succ?[T[N.r].v,'the right child']:null,N.l?[T[N.l].v,'the left child']:null,[T[root].v!==key?T[root].v:null,'the root']].filter(a=>a&&a[0]!=null&&a[0]!==T[succ].v);alt.slice(0,2).forEach(a=>opts.push(`${a[0]}, ${a[1]}`));
+ push(scene(T,root,walkHl),`Go right once, to ${T[s].v}.`,2,{q:`Which value should replace ${key}?`,o:opts,ok:0,why:`The in-order successor is the next value in sorted order. Every left key stays smaller and every right key stays bigger.`});
+ while(T[s].l){sp=s;s=T[s].l;walkHl[s]='vis';push(scene(T,root,{...walkHl,[s]:'cur'}),`Then left, to ${T[s].v}.`,2)}
+ push(scene(T,root,{...walkHl,[s]:'cur'}),`${T[s].v} has no left child, so it is the in-order successor.`,2);
+ const sv=T[s].v;T[c].v=sv;push(scene(T,root,{[c]:'cur',[s]:'gone'}),`Copy ${sv} into the node that held ${key}.`,3);
+ const rc=T[s].r;
+ const ask2=rc?{q:`${sv} has a right child, ${T[rc].v}. What happens to it?`,o:[`It moves up into ${sv}'s old place`,'It is deleted too','It becomes the new root'],ok:0,why:`${T[rc].v} is bigger than everything above it on that side, so it simply takes ${sv}'s spot.`,tag:"Forgets the successor's right child when removing the successor"}:null;
+ relink(sp===c?c:sp,s,rc);if(sp===c)T[c].r=rc;delete T[s];
+ push(scene(T,root,{[c]:'cur',...(rc?{[rc]:'new'}:{})}),rc?`Remove the old ${sv}. Its right child ${T[rc].v} moves up into its place.`:`Remove the old ${sv}. It was a leaf.`,4,ask2);
+ const ino=[];const w=id=>{if(!id)return;w(T[id].l);ino.push(T[id].v);w(T[id].r)};w(root);
+ push(scene(T,root),`Done. In order the tree reads ${ino.join(', ')}, so it is still a valid BST.`,-1);return st}
+
+function stkSteps(ops){
+ const st=[],items=[],X=170,B=320,push=(cap,line,ask)=>st.push({shape:'rect',nodes:items.map((it,i)=>({id:it.id,v:it.v,x:X,y:B-i*58,c:i===items.length-1?'cur':''})),edges:[],ptrs:items.length?[{n:'top',id:items[items.length-1].id,side:'r'}]:[],cap,line,ask});
+ push('An empty stack.',-1);let k=0;
+ ops.slice(0,9).forEach(op=>{const m=op.trim().match(/^(push|pop|peek)\s*\(?\s*(-?\d+)?/i);if(!m)return;const o=m[1].toLowerCase();
+  if(o==='push'&&items.length>=5)push('This demo stack holds 5 values, so that push is skipped.',0);
+  else if(o==='push'){const v=+(m[2]??Math.floor(Math.random()*9+1));items.push({id:'s'+k++,v});push(`push ${v}. ${v} goes on top.`,0)}
+  else if(!items.length)push(`${o} on an empty stack: nothing there. A real stack would report an error.`,o==='pop'?1:2);
+  else if(o==='peek')push(`peek returns ${items[items.length-1].v} and leaves it there.`,2,{q:'What does peek return?',o:[`${items[items.length-1].v}, the top`,`${items[0].v}, the bottom`,'Nothing'],ok:0,why:'peek looks at the top value without removing it.'});
+  else{const t=items[items.length-1];const opt=[`${t.v}, the top`];if(items.length>1&&items[0].v!==t.v)opt.push(`${items[0].v}, the bottom`);opt.push('The first value pushed');items.pop();push(`pop returns ${t.v}. Last in, first out.`,1,{q:'What does pop return?',o:opt,ok:0,why:'A stack only gives back its top value: the last one pushed.'})}});
+ push(`Done. ${items.length?`Top to bottom: ${items.map(x=>x.v).reverse().join(', ')}.`:'The stack is empty.'}`,-1);return st}
+
+const SB={k:'ll',steps:[],i:0,shown:null,playing:false,speed:1,predict:true,cfg:{ll:{vals:'3, 8, 12, 20',v:10,pos:2},bst:{vals:'50, 30, 70, 20, 40, 60, 80, 65',key:50},stk:{ops:'push 3, push 7, pop, push 9, peek'}},pip:false,anim:0,vb:null};
+function build(){const c=SB.cfg[SB.k];
+ if(SB.k==='ll'){const vals=num(c.vals).slice(0,6);const n=vals.length?vals:[3,8,12,20];SB.steps=llSteps(n,+c.v||0,Math.min(n.length,Math.max(0,+c.pos)),SB.pip);SB.code=SB.pip?CODE.pip:(+c.pos===0?CODE.ll0:CODE.ll)}
+ else if(SB.k==='bst'){const vals=[...new Set(num(c.vals))].slice(0,12);SB.steps=bstSteps(vals.length?vals:[50,30,70],+c.key);SB.code=CODE.bst}
+ else{SB.steps=stkSteps(c.ops.split(/[,;\n]+/));SB.code=CODE.stk}
+ let mx=0,my=0;SB.steps.forEach(s=>s.nodes.forEach(n=>{mx=Math.max(mx,n.x+(s.ptrs.some(p=>p.side)?150:0));my=Math.max(my,n.y)}));
+ SB.vb=[Math.max(560,mx+110),Math.max(300,my+70)];
+ $('#viz').setAttribute('viewBox',`0 ${SB.k==='stk'?0:-20} ${SB.vb[0]} ${SB.vb[1]+(SB.k==='stk'?0:20)}`);
+ $('#sbCode').innerHTML=SB.code.map(l=>`<div>${l}</div>`).join('');
+ $('#sbScrub').max=SB.steps.length-1;SB.i=0;SB.shown=null;$('#predictBox').innerHTML='';render(0,false)}
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+function frame(A,B,t){
+ const e=ease(t),R=B.shape==='circle',hw=R?24:32,hh=24,P=new Map(),out=[];
+ B.nodes.forEach(n=>{const a=A?.nodes.find(x=>x.id===n.id);const x=a?a.x+(n.x-a.x)*e:n.x,y=a?a.y+(n.y-a.y)*e:n.y;P.set(n.id,[x,y]);out.push({...n,x,y,v:a&&t<.5?a.v:n.v,op:a?1:e})});
+ A?.nodes.forEach(a=>{if(!B.nodes.some(n=>n.id===a.id))out.push({...a,op:1-e,c:'gone'})});
+ const bd=(x,y,dx,dy)=>{if(R){const L=Math.hypot(dx,dy)||1;return[x+dx/L*hw,y+dy/L*hw]}const s=Math.min(hw/Math.abs(dx||1e-6),hh/Math.abs(dy||1e-6));return[x+dx*s,y+dy*s]};
+ let ed='';B.edges.forEach(E=>{const a=P.get(E.a);if(!a)return;const isNew=!A?.edges.some(f=>f.a===E.a&&f.b===E.b),op=isNew?e:1,cl=`ed ${E.c||''}`,mk=R?'':` marker-end="url(#${E.c==='bad'?'sahr':E.c==='hot'?'sahb':'sah'})"`;
+  if(E.b==='null'){ed+=`<g opacity="${op}"><path class="${cl}" d="M${a[0]+hw} ${a[1]}h34"${mk}/><text class="nul" x="${a[0]+hw+40}" y="${a[1]+5}">null</text></g>`;return}
+  if(E.b===E.a){ed+=`<path opacity="${op}" class="${cl}" d="M${a[0]+12} ${a[1]-hh} C${a[0]+50} ${a[1]-hh-70},${a[0]-50} ${a[1]-hh-70},${a[0]-12} ${a[1]-hh-2}"${mk}/>`;return}
+  const b=P.get(E.b);if(!b)return;const dx=b[0]-a[0],dy=b[1]-a[1],s=bd(a[0],a[1],dx,dy),f=bd(b[0],b[1],-dx,-dy);ed+=`<path opacity="${op}" class="${cl}" d="M${s[0]} ${s[1]}L${f[0]} ${f[1]}"${mk}/>`});
+ const nd=out.map(n=>`<g class="nd ${n.c}" opacity="${n.op}"><rect x="${n.x-hw}" y="${n.y-hh}" width="${hw*2}" height="${hh*2}" rx="${R?24:10}"/><text x="${n.x}" y="${n.y+1}">${esc(n.v)}</text></g>`).join('');
+ const cnt={};const pt=B.ptrs.map(p=>{const a=P.get(p.id);if(!a)return'';if(p.side)return`<g><path class="ed hot" d="M${a[0]+hw+54} ${a[1]}H${a[0]+hw+6}" marker-end="url(#sahb)"/><text class="ptr" x="${a[0]+hw+78}" y="${a[1]+5}">${p.n}</text></g>`;const k=cnt[p.id]=(cnt[p.id]||0)+1,x=a[0]+(k>1?36:0)*(k-1)+(p.dx||0)*0,y=a[1]-hh-(k>1?0:0);const ox=k>1?44:0;return`<g><text class="ptr" x="${a[0]+ox}" y="${y-30}">${p.n}</text><path class="ed hot" d="M${a[0]+ox} ${y-24}L${a[0]+ox*.4} ${y-4}" marker-end="url(#sahb)"/></g>`}).join('');
+ $('#viz').innerHTML=`<defs>${[['sah','var(--ink)'],['sahb','var(--blue)'],['sahr','var(--bad)']].map(([i,c])=>`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('')}</defs>${ed}${nd}${pt}`}
+function render(i,animate=true){
+ const B=SB.steps[i],A=SB.shown!=null?SB.steps[SB.shown]:null;cancelAnimationFrame(SB.anim);
+ const dur=(SB.k==='bst'?700:600)/SB.speed;
+ if(!animate||RM||!A){frame(null,B,1)}else{const t0=performance.now();const f=ts=>{const t=Math.min(1,(ts-t0)/dur);frame(A,B,t);if(t<1)SB.anim=requestAnimationFrame(f)};SB.anim=requestAnimationFrame(f)}
+ SB.shown=i;SB.i=i;$('#scapT').textContent=B.cap;$('#scapN').textContent=`${i+1}/${SB.steps.length}`;$('#sbScrub').value=i;
+ $$('#sbCode div').forEach((d,j)=>d.classList.toggle('on',j===B.line));
+ $('#sbBack').disabled=i===0;$('#sbFwd').disabled=i===SB.steps.length-1}
+function fwd(){if(SB.i>=SB.steps.length-1){stopPlay();return false}const nx=SB.steps[SB.i+1];if(nx.ask&&(SB.predict||nx.ask.teach)&&!nx.answered){SB.resume=SB.playing;stopPlay();showAsk(SB.i+1);return false}render(SB.i+1);return true}
+function showAsk(j){const a=SB.steps[j].ask,box=$('#predictBox');
+ box.innerHTML=`<div class="predict" role="group" aria-labelledby="pq"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="tag t-ch">${ic(a.teach?'robot':'brain')}${a.teach?'Find the mistake':'Predict, then watch'}</span><button class="btn sm ghost" id="pSkip">${a.teach?'Show me':'Skip'}</button></div><h3 id="pq">${esc(a.q)}</h3><div class="opts">${a.o.map((o,i)=>`<button class="opt" data-o="${i}"><span class="l">${i+1}</span>${esc(o)}</button>`).join('')}</div><p class="fb" id="pfb" aria-live="assertive"></p></div>`;
+ const done=()=>{SB.steps[j].answered=true;setTimeout(()=>{box.innerHTML='';render(j);if(SB.resume)resumePlay()},RM?300:1300)};
+ $$('.opt',box).forEach(b=>b.onclick=()=>{const k=+b.dataset.o,ok=k===a.ok;$$('.opt',box).forEach(x=>x.disabled=true);b.classList.add(ok?'ok':'no');if(!ok)$(`.opt[data-o="${a.ok}"]`,box).classList.add('ok');
+  const fb=$('#pfb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'Right. ':'Not quite. ')+a.why;
+  if(!ok){noteMistake(a.tag||`Predicted wrongly: ${a.q}`);}
+  if(a.teach&&ok){toast('You found Pip’s bug. Teaching is the fastest way to learn.');bump(SB.k==='ll'?'llins':'bstdel',.04)}
+  setTimeout(done,RM?600:1800)});
+ $('#pSkip').onclick=()=>{SB.steps[j].answered=true;box.innerHTML='';render(j)};
+ $('.opt',box).focus()}
+function noteMistake(t){if(!S.memOn)return;if(!S.memory.some(m=>m.v===t)){S.memory.push({id:'m'+Date.now(),k:'Known mistake',v:t});save()}toast('Noted in memory. The tutor will target this next time.')}
+function bump(id,d){S.mastery[id]=Math.min(1,Math.max(0,(S.mastery[id]??0)+d));save()}
+function schedule(){clearTimeout(SB.timer);SB.timer=setTimeout(()=>{if(!SB.playing)return;if(fwd())schedule()},(SB.k==='bst'?1500:1300)/SB.speed)}
+function startPlay(){if(SB.i>=SB.steps.length-1)render(0,false);SB.playing=true;$('#sbPlay').innerHTML=ic('pause');$('#sbPlay').setAttribute('aria-label','Pause');if(fwd())schedule()}
+function resumePlay(){SB.playing=true;$('#sbPlay').innerHTML=ic('pause');$('#sbPlay').setAttribute('aria-label','Pause');schedule()}
+function stopPlay(){SB.playing=false;clearTimeout(SB.timer);$('#sbPlay').innerHTML=ic('play');$('#sbPlay').setAttribute('aria-label','Play')}
+SB.play=startPlay;
+$('#sbPlay').onclick=()=>SB.playing?stopPlay():startPlay();
+$('#sbFwd').onclick=()=>{stopPlay();fwd()};
+$('#sbBack').onclick=()=>{stopPlay();$('#predictBox').innerHTML='';if(SB.i>0)render(SB.i-1)};
+$('#sbReset').onclick=()=>{stopPlay();SB.steps.forEach(s=>s.answered=false);$('#predictBox').innerHTML='';render(0,false)};
+$('#sbScrub').oninput=e=>{stopPlay();$('#predictBox').innerHTML='';render(+e.target.value,false)};
+$('#sbSpeed').onchange=e=>SB.speed=+e.target.value;
+$('#sbPredict').onclick=e=>{SB.predict=!SB.predict;e.currentTarget.setAttribute('aria-pressed',SB.predict);e.currentTarget.innerHTML=ic('brain')+`Predict first: ${SB.predict?'on':'off'}`};
+$('#stage').onkeydown=e=>{if(e.target.closest('.predict'))return;if(e.key==='ArrowRight'){e.preventDefault();stopPlay();fwd()}else if(e.key==='ArrowLeft'){e.preventDefault();$('#sbBack').click()}else if(e.key===' '&&e.target.id==='stage'){e.preventDefault();$('#sbPlay').click()}};
+function inputsUi(){const c=SB.cfg[SB.k],box=$('#sbInputs');
+ if(SB.k==='ll'){const n=num(c.vals).slice(0,6);box.innerHTML=`<h3>Try your own list</h3><form class="grid" id="sbForm" style="margin-top:12px"><div class="fld"><label for="llVals">Values, up to 6</label><input id="llVals" value="${esc(c.vals)}" inputmode="numeric"></div><div class="row" style="flex-wrap:nowrap"><div class="fld" style="flex:1"><label for="llV">Insert</label><input id="llV" type="number" value="${esc(c.v)}"></div><div class="fld" style="flex:1"><label for="llPos">At position</label><select id="llPos">${Array.from({length:n.length+1},(_,i)=>`<option ${i===+c.pos?'selected':''}>${i}</option>`).join('')}</select></div></div><button class="btn">${ic('play')}Run on my input</button></form>`}
+ else if(SB.k==='bst'){const n=[...new Set(num(c.vals))].slice(0,12);box.innerHTML=`<h3>Try your own tree</h3><form class="grid" id="sbForm" style="margin-top:12px"><div class="fld"><label for="bVals">Insert these values in order, up to 12</label><input id="bVals" value="${esc(c.vals)}" inputmode="numeric"></div><div class="fld"><label for="bKey">Delete</label><select id="bKey">${n.map(v=>`<option ${v===+c.key?'selected':''}>${v}</option>`).join('')}</select></div><button class="btn">${ic('play')}Run on my input</button><p class="note">Try 50 for two children, 20 for a leaf, 60 for one child.</p></form>`}
+ else box.innerHTML=`<h3>Try your own operations</h3><form class="grid" id="sbForm" style="margin-top:12px"><div class="fld"><label for="sOps">Operations, separated by commas</label><input id="sOps" value="${esc(c.ops)}"></div><div class="row"><button type="button" class="chip" data-add="push ${Math.floor(Math.random()*9+1)}">+ push</button><button type="button" class="chip" data-add="pop">+ pop</button><button type="button" class="chip" data-add="peek">+ peek</button></div><button class="btn">${ic('play')}Run on my input</button></form>`;
+ $('#sbForm').onsubmit=e=>{e.preventDefault();stopPlay();SB.pip=false;$('#teachCard')&&($('#teachBtn').textContent='Watch Pip try');
+  if(SB.k==='ll'){c.vals=$('#llVals').value;c.v=$('#llV').value;c.pos=+$('#llPos').value;const n=num(c.vals).slice(0,6);if(c.pos>n.length)c.pos=n.length}
+  else if(SB.k==='bst'){c.vals=$('#bVals').value;c.key=+$('#bKey').value}else c.ops=$('#sOps').value;
+  inputsUi();build();startPlay()};
+ $$('#sbForm [data-add]').forEach(b=>b.onclick=()=>{const i=$('#sOps');i.value=(i.value.trim()?i.value.trim()+', ':'')+b.dataset.add});
+ $('#llVals')?.addEventListener('change',()=>{c.vals=$('#llVals').value;inputsUi()});$('#bVals')?.addEventListener('change',()=>{c.vals=$('#bVals').value;inputsUi()});
+ $('#teachCard').hidden=SB.k!=='ll'}
+function setTab(k){SB.k=k;SB.pip=false;stopPlay();$$('#sbTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));inputsUi();build()}
+$$('#sbTabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.k));
+$('#teachBtn').onclick=()=>{SB.pip=!SB.pip;if(SB.pip){SB.cfg.ll={vals:'3, 8, 12, 20',v:10,pos:2};inputsUi();SB.pip=true;$('#teachBtn').textContent='Back to the normal insert'}else $('#teachBtn').textContent='Watch Pip try';build();if(SB.pip)startPlay()};
+function openSandbox(k){go('sandbox');setTab(k)}
+enter.sandbox=()=>{if(!SB.steps.length)setTab(SB.k)};
+
+/* ========== check ========== */
+const QB={
+ bstdel:[
+  {t:'mc',q:'You delete a node that has two children. Whose value takes its place?',o:['Its in-order successor','Its parent','Its left child','Any leaf'],ok:0,hint:'Which value keeps every left key smaller and every right key bigger?',why:'The in-order successor is the next value in sorted order, so the BST order still holds.'},
+  {t:'tap',q:'Tap the in-order successor of 30.',tree:[50,30,70,20,40,35,45],ans:35,hint:'Go right once from 30, then left as far as you can.',why:'Right of 30 is 40. Left of 40 is 35, which has no left child, so 35 is the successor.'},
+  {t:'mc',q:'The successor has a right child. After you remove the successor, where does that child go?',o:["Up, into the successor's old place",'It is deleted too','It becomes the right child of the root','It stays attached to the deleted node'],ok:0,hint:'Nothing below the successor should be lost.',why:"The right child is still in the right place relative to everything above it, so it simply moves up into the successor's spot.",tag:"Forgets the successor's right child when removing the successor"},
+  {t:'order',q:'Put the steps for deleting a node with two children in order.',items:['Find the node','Find the in-order successor','Copy the successor’s value into the node','Remove the successor'],hint:'You need the successor’s value before you can copy it.',why:'Find, find the successor, copy, then remove the successor.'},
+  {t:'text',q:'In one sentence: why does the in-order successor never have a left child?',hint:'Think about how you found it: right once, then…',key:/(left|small|min|least|lowest)/i,why:'It is the smallest value in the right subtree, found by going left as far as possible. A left child would be even smaller, so it can’t have one.'}],
+ llins:[
+  {t:'mc',q:'Inserting 10 after 8 in 3 → 8 → 12. Which line runs first?',o:['node.next = prev.next','prev.next = node'],ok:0,hint:'Which pointer is your only link to 12?',why:'Link the new node to 12 first. Changing prev.next first would lose 12 and everything after it.',tag:'Loses the rest of the list by setting prev.next before node.next'},
+  {t:'mc',q:'Inserting at the head. What comes after node.next = head?',o:['head = node','head = head.next','node.next = null'],ok:0,hint:'Which node is first now?',why:'The new node is first, so head must point to it.'},
+  {t:'mc',q:'Once prev is found, how long does the insert itself take?',o:['Constant time','Linear time','Logarithmic time'],ok:0,hint:'Count the pointer changes.',why:'Two pointer changes, whatever the list length: constant time.'}],
+ stk:[
+  {t:'mc',q:'push 3, push 7, pop, push 9. What is on top?',o:['9','7','3'],ok:0,hint:'pop removed the most recent value.',why:'7 was popped, then 9 was pushed on top of 3.'},
+  {t:'mc',q:'Which of these is a stack?',o:['Undo in a text editor','A printer queue','A sorted list'],ok:0,hint:'Which one gives back the most recent thing first?',why:'Undo reverses your most recent action first: last in, first out.'},
+  {t:'mc',q:'The stack holds 3, 7, 9 with 9 on top. What does pop return?',o:['9','3','7'],ok:0,hint:'Only the top is reachable.',why:'pop returns the top value, 9.'}]};
+QB.review=[QB.llins[0],QB.stk[0],{t:'mc',q:'Searching a BST for 40, starting at the root 50. Which way do you go?',o:['Left','Right','Check both sides'],ok:0,hint:'Smaller keys live on one side.',why:'40 < 50, so go left.'},QB.bstdel[2]];
+const C={k:'bstdel',qs:[],i:0,res:[],tries:0,hint:false,order:null};
+function startCheck(k){C.k=k;C.qs=QB[k]||QB.bstdel;C.i=0;C.res=[];go('check');renderQ()}
+enter.check=()=>{if(!C.qs.length)startCheck(S.topic in QB?S.topic:'bstdel')};
+function renderQ(){
+ const q=C.qs[C.i],n=C.qs.length;C.tries=0;C.hint=false;
+ $('#chkTitle').textContent=C.k==='review'?'Daily review':'Quick check';$('#chkSub').textContent=`${C.k==='review'?'Mixed topics':NAMES[C.k]} · ${n} questions`;
+ $('#chkCount').textContent=`${C.i+1} of ${n}`;
+ $('#chkDots').innerHTML=C.qs.map((_,j)=>`<i class="${j<C.i?(C.res[j]?'ok':'no'):j===C.i?'on':''}"></i>`).join('');
+ let body='';
+ if(q.t==='mc')body=`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}"><span class="l">${i+1}</span>${esc(o)}</button>`).join('')}</div>`;
+ if(q.t==='tap')body=`<svg viewBox="0 0 520 260" style="width:100%;max-width:520px;display:block;margin:auto" id="tapSvg"></svg>`;
+ if(q.t==='order'){C.order=q.items.map((_,i)=>i).sort(()=>Math.random()-.5);if(C.order.every((v,i)=>v===i))C.order.reverse();body=`<ol class="order" id="ordList"></ol><button class="btn" id="ordGo">Check order</button>`}
+ if(q.t==='text')body=`<div class="fld"><label for="txtAns">Your answer</label><textarea id="txtAns" rows="3" placeholder="Type it in your own words…"></textarea></div><div class="row" style="margin-top:10px"><button class="btn" id="txtGo">Check my answer</button>${CAP.dict?`<button class="btn ghost" id="txtMic">${ic('mic')}Say it</button>`:''}</div>`;
+ $('#qcard').innerHTML=`<h2>${esc(q.q)}</h2>${body}<div id="qfb" aria-live="polite" style="margin-top:14px"></div><div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn ghost" id="hintBtn">${ic('bulb')}Show a hint</button><button class="btn" id="nextBtn" hidden>${C.i===n-1?'See results':'Next question'}${ic('arrow')}</button></div>`;
+ $('#hintBtn').onclick=()=>showHint();$('#nextBtn').onclick=()=>{C.i++;C.i<n?renderQ():results()};
+ if(q.t==='mc')$$('#qcard .opt').forEach(b=>b.onclick=()=>answer(+b.dataset.o===q.ok,b,()=>$(`#qcard .opt[data-o="${q.ok}"]`)));
+ if(q.t==='tap')drawTap(q);
+ if(q.t==='order')drawOrder(q);
+ if(q.t==='text'){$('#txtGo').onclick=()=>gradeText(q);$('#txtMic')&&($('#txtMic').onclick=e=>dictInto(e.currentTarget,$('#txtAns')))}
+}
+function showHint(){const q=C.qs[C.i];C.hint=true;$('#qfb').innerHTML=`<p class="mute">${ic('bulb','vertical-align:-4px;color:var(--blue)')} <b>Hint.</b> ${esc(q.hint)}</p>`;$('#hintBtn').hidden=true}
+function answer(ok,el,okEl){const q=C.qs[C.i];C.tries++;
+ if(ok||C.tries>=2){if(el)el.classList.add(ok?'ok':'no');okEl?.()?.classList.add('ok');$$('#qcard .opt').forEach(b=>b.disabled=true);
+  const first=ok&&C.tries===1;C.res[C.i]=first&&!C.hint?1:first?.75:0;
+  $('#qfb').innerHTML=`<p class="fb ${ok?'ok':'no'}" style="font-weight:600">${ok?(C.tries===1?'Correct.':'Got it on the second try.'):'Here’s the answer.'}</p><p style="margin-top:6px">${esc(q.why)}</p>`;
+  if(!ok&&q.tag)C.miss=q.tag;
+  $('#hintBtn').hidden=true;$('#nextBtn').hidden=false;$('#nextBtn').focus();
+  const d=$$('#chkDots i')[C.i];d.className=C.res[C.i]?'ok':'no'}
+ else{el?.classList.add('no');if(el)el.disabled=true;if(q.tag)C.miss=q.tag;$('#qfb').innerHTML=`<p class="fb no" style="font-weight:600">Not quite. One more try.</p><p class="mute" style="margin-top:6px">${ic('bulb','vertical-align:-4px;color:var(--blue)')} ${esc(q.hint)}</p>`;C.hint=true;$('#hintBtn').hidden=true}}
+function drawTap(q){const T={};let root=null;q.tree.forEach(v=>{T[v]={v,l:null,r:null};if(root==null){root=v;return}let c=root;for(;;){if(v<c){if(T[c].l==null){T[c].l=v;break}c=T[c].l}else{if(T[c].r==null){T[c].r=v;break}c=T[c].r}}});
+ const pos={};let i=0,md=0;const w=(v,d)=>{if(v==null)return;md=Math.max(md,d);w(T[v].l,d+1);pos[v]=[50+i++*70,40+d*80];w(T[v].r,d+1)};w(root,0);$('#tapSvg').setAttribute('viewBox',`0 0 ${Math.max(520,i*70+30)} ${md*80+80}`);
+ let s='';Object.values(T).forEach(n=>[n.l,n.r].forEach(c=>{if(c!=null)s+=`<line x1="${pos[n.v][0]}" y1="${pos[n.v][1]}" x2="${pos[c][0]}" y2="${pos[c][1]}" stroke="var(--ink)" stroke-width="2.5"/>`}));
+ s+=Object.keys(pos).map(v=>`<g class="tn" tabindex="0" role="button" aria-label="Node ${v}" data-v="${v}" style="cursor:pointer"><circle cx="${pos[v][0]}" cy="${pos[v][1]}" r="25" style="fill:var(--card);stroke:var(--ink)" stroke-width="2.5"/><text x="${pos[v][0]}" y="${pos[v][1]+6}" text-anchor="middle" style="font:700 17px var(--mono);fill:var(--ink)">${v}</text></g>`).join('');
+ $('#tapSvg').innerHTML=s;
+ $$('#tapSvg .tn').forEach(g=>{const f=()=>{if(C.res[C.i]!=null)return;const ok=+g.dataset.v===q.ans;const mark=(el,c)=>el.querySelector('circle').style.fill=c;mark(g,ok?'#58d993':'#ff8086');if(!ok&&C.tries>=1)mark($(`#tapSvg .tn[data-v="${q.ans}"]`),'#58d993');answer(ok,null,null)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}})}
+function drawOrder(q){const ol=$('#ordList');ol.innerHTML=C.order.map((k,i)=>`<li><b style="font-family:var(--mono);width:22px">${i+1}</b><span>${esc(q.items[k])}</span><button class="ib" data-up="${i}" aria-label="Move up: ${esc(q.items[k])}" ${i?'':'disabled'}>↑</button><button class="ib" data-dn="${i}" aria-label="Move down: ${esc(q.items[k])}" ${i<C.order.length-1?'':'disabled'}>↓</button></li>`).join('');
+ const sw=(a,b,f)=>{[C.order[a],C.order[b]]=[C.order[b],C.order[a]];drawOrder(q);$(`#ordList [data-${f}="${b}"]`)?.focus()};
+ $$('#ordList [data-up]').forEach(b=>b.onclick=()=>sw(+b.dataset.up,+b.dataset.up-1,'up'));$$('#ordList [data-dn]').forEach(b=>b.onclick=()=>sw(+b.dataset.dn,+b.dataset.dn+1,'dn'));
+ $('#ordGo').onclick=()=>{const ok=C.order.every((v,i)=>v===i);answer(ok,null,null);if(ok||C.tries>=2){C.order=q.items.map((_,i)=>i);drawOrder(q);$$('#ordList button').forEach(b=>b.disabled=true);$('#ordGo').hidden=true}}}
+async function gradeText(q){const a=$('#txtAns').value.trim();if(!a){$('#txtAns').focus();return}$('#txtGo').disabled=true;$('#qfb').innerHTML='<span class="verifying"><span class="spin"></span>Reading your answer…</span>';
+ let g=CAP.sample?await askJson(`Grade a student's one-sentence answer. Question: ${q.q}\nModel answer: ${q.why}\nStudent answer: ${JSON.stringify(a)}\nReturn JSON {"correct": boolean, "feedback": "one or two short, kind sentences naming the specific gap if any"}`):null;
+ if(!g||typeof g.correct!=='boolean'){await sleep(RM?0:500);const ok=q.key.test(a)&&a.split(/\s+/).length>3;g={correct:ok,feedback:ok?'Yes: it is the leftmost, smallest node of the right subtree.':'Close, but the key idea is missing: the successor is the leftmost, smallest node in the right subtree.'}}
+ C.tries=0;answer(!!g.correct,null,null);if($('#nextBtn').hidden)$('#txtGo').disabled=false;$('#qfb').insertAdjacentHTML('beforeend',`<p class="mute" style="margin-top:6px">${esc(g.feedback)}${CAP.sample?' <span class="note">· Graded live by Claude</span>':''}</p>`)}
+function results(){
+ const sc=C.res.reduce((a,b)=>a+(b||0),0)/C.qs.length,pct=Math.round(sc*100),k=C.k==='review'?'bstdel':C.k,old=S.mastery[k];
+ if(C.k==='review'){['llins','stk','bst','bstdel'].forEach(id=>{S.reviewed[id]=true});S.due=0}else{bump(k,(sc-.5)*.3);S.reviewed[k]=true}
+ if(C.miss&&S.memOn&&!S.memory.some(m=>m.v===C.miss))S.memory.push({id:'m'+Date.now(),k:'Known mistake',v:C.miss});save();
+ const nw=S.mastery[k],rd=addD(2),circ=2*Math.PI*66,wrong=C.res.filter(x=>!x).length;
+ $('#chkDots').innerHTML=C.qs.map((_,j)=>`<i class="${C.res[j]?'ok':'no'}"></i>`).join('');$('#chkCount').textContent='Done';
+ $('#qcard').innerHTML=`<div class="res"><svg class="ring" viewBox="0 0 160 160" role="img" aria-label="Score ${pct}%"><circle cx="80" cy="80" r="66" style="stroke:var(--bg2)"/><circle id="ringFg" cx="80" cy="80" r="66" style="stroke:var(--blue);transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" transform="rotate(-90 80 80)"/><text x="80" y="88" text-anchor="middle" style="font:700 34px var(--hd);fill:var(--ink)">${pct}%</text></svg>
+  <div><h2>${pct>=75?'Nicely done.':pct>=50?'Good progress.':'Worth another pass.'}</h2><p class="mute" style="margin-top:6px">${C.k==='review'?'Reviews done for today. Your forecasts moved further out.':`Mastery of ${NAMES[k]}: ${Math.round(old*100)}% → ${Math.round(nw*100)}%`}</p>${C.k==='review'?'':`<div class="bar" style="margin-top:10px;max-width:360px"><i id="mBar" style="width:${old*100}%"></i></div>`}</div></div>
+  <h3 style="margin-top:24px">Memory updated</h3><div class="memd">
+  ${C.miss?`<div style="animation-delay:.1s">${ic('flag')}<span><b>Mistake recorded.</b> ${esc(C.miss)}. The tutor will re-explain just that.</span></div>`:wrong?`<div style="animation-delay:.1s">${ic('flag')}<span><b>${wrong} answer${wrong>1?'s':''} to revisit.</b> They come back in your next review.</span></div>`:`<div style="animation-delay:.1s">${ic('check')}<span><b>No new mistakes.</b> Help fades a little next time.</span></div>`}
+  <div style="animation-delay:.25s">${ic('video')}<span><b>What helped.</b> The video moment plus the visual. Topic Navigator will rank that format higher for you.</span></div>
+  <div style="animation-delay:.4s">${ic('clock')}<span><b>Review scheduled.</b> 3 questions on ${fmtD(rd)}, just before you’d start forgetting.</span></div>
+  <div style="animation-delay:.55s">${ic('compass')}<span><b>Next up.</b> ${k==='bstdel'?'AVL rotations, which build on this.':k==='llins'?'Queues, built from linked lists.':'Recursion and the call stack.'}</span></div></div>
+  <div class="row" style="margin-top:20px">${C.miss?`<button class="btn" id="reexp">${ic('bulb')}Re-explain what I missed</button>`:''}<a class="btn ${C.miss?'ghost':''}" href="#progress">${ic('chart')}See my progress</a><a class="btn ghost" href="#home">Home</a></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#ringFg').style.strokeDashoffset=circ*(1-sc);$('#mBar')&&($('#mBar').style.width=nw*100+'%')}));
+ const miss=C.miss;$('#reexp')&&($('#reexp').onclick=()=>{const t=/successor/.test(miss)?'bstdel':'llins';openLesson(t);setTimeout(()=>sendChat(t==='bstdel'?'What if the successor has a right child?':'Why does the order of the two pointer changes matter?'),300)});
+ C.miss=null;if(sc>=.75)confetti();
+}
+addEventListener('keydown',e=>{if(cur!=='check'||typing(e)||$('#ovl').innerHTML)return;const n=+e.key;if(n>=1&&n<=4){const b=$(`#qcard .opt[data-o="${n-1}"]`);if(b&&!b.disabled){b.click()}}});
+function confetti(){if(RM)return;const c=document.createElement('canvas');c.className='conf';c.setAttribute('aria-hidden','true');document.body.append(c);const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;const cols=['#d4ff3a','#2b2ff5','#ffffff','#f47230','#8a8dff'];
+ const P=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6}));const t0=performance.now();
+ const f=t=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(t-t0<2200)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
+
+/* ========== progress ========== */
+const R=(t,s)=>s>0?(1+19/81*t/s)**-.5:0;
+const FC=[['bstdel','BST deletion','--s1'],['llins','List insertion','--s2'],['stk','Stacks','--s3']];
+const crossDay=id=>Math.max(0,Math.round(stab(id)-CBY[id].last));
+let sel='bstdel';
+function mCol(m){return m<=0?null:m<.5?'#c9cbff':m<.8?'#6a6dff':'#2124c4'}
+function renderProgress(){
+ const known=CONCEPTS.filter(c=>S.mastery[c.id]>=.65).length,bd=crossDay('bstdel');
+ $('#progHead').textContent=`You know ${known} of ${CONCEPTS.length} core concepts. ${S.reviewed.bstdel?'Next up: AVL rotations.':`BST deletion needs a review by ${dayName(bd).replace(/^./,m=>m.toUpperCase())}.`}`;
+ const started=CONCEPTS.filter(c=>S.mastery[c.id]>0),avg=Math.round(started.reduce((a,c)=>a+S.mastery[c.id],0)/started.length*100);
+ $('#kpis').innerHTML=[[avg+'%','Average mastery, started topics'],[S.streak+' days','Study streak'],[S.due,'Reviews due today'],[daysTo(EXAM),`Days to your exam, ${EXAM.toLocaleDateString(undefined,{day:'numeric',month:'short'})}`]].map(k=>`<div class="card"><p class="kpi" style="font-size:32px">${k[0]}</p><span>${k[1]}</span></div>`).join('');
+ // map
+ let e='';CONCEPTS.forEach(c=>c.pre.forEach(p=>{const a=CBY[p];const mx=(a.x+c.x)/2;e+=`<path class="pe" d="M${a.x} ${a.y}C${mx} ${a.y},${mx} ${c.y},${c.x} ${c.y}"/>`}));
+ const nodes=CONCEPTS.map(c=>{const m=S.mastery[c.id],col=mCol(m);return`<g class="cn" tabindex="0" role="button" data-id="${c.id}" aria-label="${c.name}, ${Math.round(m*100)}% mastery"><circle cx="${c.x}" cy="${c.y}" r="${c.id===sel?32:28}" style="fill:${col||'var(--bg2)'};${col?'':'stroke:var(--mute);stroke-dasharray:4 4;'}"/><text class="v" x="${c.x}" y="${c.y+5}" style="fill:${m>=.8?'#fff':'#0e0f15'}${col?'':';fill:var(--mute)'}">${m>0?Math.round(m*100):'–'}</text><text x="${c.x}" y="${c.y+50}">${c.name}</text></g>`}).join('');
+ $('#cmap').innerHTML=e+nodes;
+ $$('#cmap .cn').forEach(g=>{const f=()=>{sel=g.dataset.id;renderProgress();$(`#cmap .cn[data-id="${sel}"]`).focus()};g.onclick=f;g.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}}});
+ const c=CBY[sel],m=S.mastery[sel],mis=[...(MISTAKES[sel]||[])].filter(t=>S.memOn),cd=c.S?crossDay(sel):null;
+ $('#cdetail').innerHTML=`<p class="mute">Concept</p><h2 style="margin:4px 0 12px">${c.name}</h2><div class="row" style="justify-content:space-between"><b>${m>0?Math.round(m*100)+'% mastery':'Not started'}</b><span class="note">${c.pre.length?'Builds on '+c.pre.map(p=>CBY[p].name).join(' and '):'A foundation'}</span></div><div class="bar" style="margin:8px 0 16px"><i style="width:${m*100}%"></i></div>
+  <div class="grid" style="gap:10px">${c.last!=null?`<p>${ic('clock','vertical-align:-4px')} Last practised ${c.last} days ago. ${cd!=null?`Next review ${fmtD(addD(cd))}.`:''}</p>`:'<p>Unlocks once its building blocks are solid.</p>'}
+  ${mis.length?`<div><b>Known mistakes</b><ul style="margin:6px 0 0;padding-left:20px">${mis.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:S.memOn?'<p class="mute">No known mistakes here.</p>':'<p class="mute">Memory is off, so no mistake history is kept.</p>'}</div>
+  <div class="row" style="margin-top:16px">${QB[sel]?`<button class="btn" id="cdPrac">${ic('check')}Practise now</button>`:''}<button class="btn ${QB[sel]?'ghost':''}" id="cdFind">${ic('compass')}Find a moment</button></div>`;
+ $('#cdPrac')&&($('#cdPrac').onclick=()=>startCheck(sel));$('#cdFind').onclick=()=>search(NAMES[sel]||c.name);
+ // plan
+ $('#examLbl').textContent=`Exam ${fmtD(EXAM)}`;
+ const plan=[[0,S.reviewed.bstdel?'Done: BST deletion review':'3-min review: BST deletion','12-min lesson: AVL rotations'],[1,'Visual: AVL rotations','Check: 4 questions'],[crossDay('llins'),'3-min review: list insertion',''],[3,'Lesson: heaps',''],[4,'Catch-up slot','Kept free in case you miss a day'],[5,'Practice: mixed trees questions',''],[6,'Lesson: graphs, part 1','']].sort((a,b)=>a[0]-b[0]).filter((p,i,a)=>a.findIndex(q=>q[0]===p[0])===i);
+ $('#plan').innerHTML=plan.map(p=>`<div class="${p[0]===0?'today':''}"><b>${p[0]===0?'Today':fmtD(addD(p[0])).split(',')[0]}</b><span>${esc(p[1])}${p[2]?`<br><span class="mute" style="font-size:14px">${esc(p[2])}</span>`:''}</span>${p[0]===0&&!S.reviewed.bstdel?'<button class="btn sm" data-rv>Start</button>':''}</div>`).join('');
+ $('#plan [data-rv]')&&($('#plan [data-rv]').onclick=()=>startCheck('bstdel'));
+ renderMem();drawFc();
+}
+enter.progress=renderProgress;
+function drawFc(){
+ const svg=$('#fc'),W=svg.clientWidth||600,H=280,pl=40,pr=W<420?14:118,pt=14,pb=30,D=14,y0=.6;
+ const X=d=>pl+(W-pl-pr)*d/D,Y=r=>pt+(H-pt-pb)*(1-(r-y0)/(1-y0));
+ let s=`<g>${[.6,.7,.8,.9,1].map(v=>`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`).join('')}</g>`;
+ s+=[0,7,14].map(d=>`<text x="${X(d)}" y="${H-8}" text-anchor="${d===0?'start':d===D?'end':'middle'}">${d===0?'Today':addD(d).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</text>`).join('');
+ s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(.9)}" y2="${Y(.9)}" style="stroke:var(--ink)" stroke-dasharray="5 5" stroke-width="1.5"/>`;
+ const ends=[];FC.forEach(([id,name,v])=>{const st=stab(id),l=CBY[id].last;const pts=Array.from({length:D*4+1},(_,i)=>{const d=i/4;return[X(d),Y(Math.max(y0,R(l+d,st)))]});
+  s+=`<path class="ln" style="stroke:var(${v})" d="M${pts.map(p=>p.join(' ')).join('L')}"/>`;
+  const cd=st-l;if(cd>=0&&cd<=D)s+=`<circle cx="${X(cd)}" cy="${Y(.9)}" r="6" style="fill:var(${v});stroke:var(--card)" stroke-width="2"/>`;
+  ends.push({y:Y(Math.max(y0,R(l+D,st))),name,v})});
+ if(pr>20){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<18)ends[i].y=ends[i-1].y+18;ends.forEach(e=>s+=`<text x="${W-pr+8}" y="${e.y+4}" style="fill:var(--ink);font-weight:600">${e.name}</text>`)}
+ s+=`<text x="${pl+6}" y="${Y(.9)-6}" style="fill:var(--ink)">Review line, 90%</text><line id="xh" y1="${pt}" y2="${H-pb}" style="stroke:var(--mute)" opacity="0"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;svg.setAttribute('tabindex','0');
+ $('#fcLegend').innerHTML=FC.map(([id,n,v])=>`<span><i style="background:var(${v})"></i>${n}, review ${dayName(Math.max(0,Math.round(stab(id)-CBY[id].last)))}</span>`).join('');
+ const tip=document.createElement('div');tip.className='tip';tip.hidden=true;$('#fcBox .tip')?.remove();$('#fcBox').append(tip);
+ const at=d=>{d=Math.max(0,Math.min(D,Math.round(d)));const xh=$('#xh');xh.setAttribute('x1',X(d));xh.setAttribute('x2',X(d));xh.setAttribute('opacity',1);tip.hidden=false;tip.style.left=X(d)/W*svg.clientWidth+'px';tip.style.top='14px';tip.innerHTML=`<b>${d===0?'Today':fmtD(addD(d))}</b><br>${FC.map(([id,n])=>`${n}: ${Math.round(R(CBY[id].last+d,stab(id))*100)}%`).join('<br>')}`;svg.dataset.d=d};
+ svg.onpointermove=e=>{const r=svg.getBoundingClientRect();at(((e.clientX-r.left)/r.width*W-pl)/(W-pl-pr)*D)};svg.onpointerleave=()=>{tip.hidden=true;$('#xh')?.setAttribute('opacity',0)};
+ svg.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();at((+svg.dataset.d||0)+(e.key==='ArrowRight'?1:-1))}};svg.onblur=svg.onpointerleave;
+ $('#fcTable').innerHTML=`<table><thead><tr><th>Day</th>${FC.map(f=>`<th>${f[1]}</th>`).join('')}</tr></thead><tbody>${[0,2,4,6,8,10,12,14].map(d=>`<tr><td>${d===0?'Today':fmtD(addD(d))}</td>${FC.map(([id])=>`<td>${Math.round(R(CBY[id].last+d,stab(id))*100)}%</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const fcRO=new ResizeObserver(()=>{if(cur==='progress')drawFc()});fcRO.observe($('#fcBox'));
+$('#fcReview').onclick=()=>startCheck('review');
+function renderMem(){const box=$('#mem');$('#memSw').setAttribute('aria-checked',S.memOn);
+ box.style.opacity=S.memOn?1:.55;
+ box.innerHTML=(S.memOn?'':`<p class="mute">Memory is off. Lessons, quizzes and your plan still work, without personal ranking or mistake history.</p>`)+(S.memory.length?S.memory.map(m=>`<div class="it" data-id="${m.id}"><div><span class="note">${esc(m.k)}</span><p class="mv">${esc(m.v)}</p></div><div class="row" style="flex-wrap:nowrap"><button class="ib" data-ed aria-label="Edit: ${esc(m.k)}">${ic('edit')}</button><button class="ib" data-del aria-label="Delete: ${esc(m.k)}">${ic('trash')}</button></div></div>`).join(''):'<p class="mute">Nothing stored. StudyCompass will learn from what you do next.</p>');
+ $$('#mem .it').forEach(it=>{const id=it.dataset.id,m=S.memory.find(x=>x.id===id);
+  $('[data-del]',it).onclick=()=>{const i=S.memory.indexOf(m);S.memory.splice(i,1);save();renderMem();toast('Deleted from memory.',()=>{S.memory.splice(i,0,m);save();renderMem()})};
+  $('[data-ed]',it).onclick=()=>{const p=$('.mv',it);const inp=document.createElement('input');inp.value=m.v;inp.setAttribute('aria-label','Edit '+m.k);p.replaceWith(inp);inp.focus();const fin=()=>{m.v=inp.value.trim()||m.v;save();renderMem()};inp.onkeydown=e=>{if(e.key==='Enter')fin();if(e.key==='Escape')renderMem()};inp.onblur=fin}})}
+$('#memSw').onclick=()=>{S.memOn=!S.memOn;save();renderProgress();toast(S.memOn?'Adaptive memory is on.':'Adaptive memory is off. Nothing new will be stored.')};
+$('#proofBtn').onclick=()=>{const txt=`StudyCompass proof of learning (sample)\nGenerated ${fmtD(today)}\n\nTopics studied: ${CONCEPTS.filter(c=>S.mastery[c.id]>0).map(c=>`${c.name} (${Math.round(S.mastery[c.id]*100)}%)`).join(', ')}\n\nSources used:\n- BST deletion: all three cases, verified moment 6:42 to 9:10 (reviewed)\n- Sample open textbook §8.4.3, p. 214 (CC BY)\n- Linked lists: inserting a node, verified moment 4:05\n\nAnswered without AI help: 11 of 13 check questions correct this week.\nStreak: ${S.streak} days.`;
+ overlay(`<div class="dlg"><h2>Proof of learning</h2><p class="mute" style="margin:6px 0 12px">A record of what you studied, which sources you used and what you answered without AI help. Share it with a teacher.</p><pre id="proofTxt">${esc(txt)}</pre><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="pClose">Close</button><button class="btn" id="pCopy">${ic('copy')}Copy</button></div></div>`);
+ $('#pClose').onclick=closeOv;$('#pCopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#pCopy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('#proofTxt'));getSelection().removeAllRanges();getSelection().addRange(r);$('#pCopy').textContent='Selected, press Ctrl C'}};$('#pCopy').focus()};
+$('#wipeBtn').onclick=()=>{overlay(`<div class="dlg"><h2>Delete everything StudyCompass knows?</h2><p class="mute" style="margin:8px 0 16px">This removes every memory item and your mistake history. Your lessons and streak stay.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="wNo">Keep it</button><button class="btn" id="wYes" style="background:var(--bad);color:#fff">Delete everything</button></div></div>`);$('#wNo').onclick=closeOv;$('#wNo').focus();$('#wYes').onclick=()=>{const keep=S.memory.slice();S.memory=[];save();closeOv();renderProgress();toast('All memory deleted.',()=>{S.memory=keep;save();renderProgress()})}};
+
+/* ========== syllabus ========== */
+const SYL=`CS201 Data Structures, exam topics (sample)
+Week 1: Arrays and dynamic arrays
+Week 2: Singly linked lists, insertion and deletion
+Week 3: Stacks and queues, with applications
+Week 4: Recursion
+Week 5: Binary trees and traversals
+Week 6: Binary search trees: search, insert, delete
+Week 7: Balanced trees (AVL)
+Week 8: Heaps and priority queues`;
+$('#sylTxt').value=SYL;$('#sylDate').value=ymd(EXAM);
+const MAPRE=[['arr',/array/i],['llins',/linked|list/i],['stk',/stack/i],['que',/queue(?!.*priority)|queues/i],['rec',/recurs/i],['bt',/binary tree|travers/i],['bstdel',/search tree|bst/i],['avl',/avl|balanc/i],['heap',/heap|priority/i],['graph',/graph|bfs|dfs/i]];
+const NAMES2={...NAMES,bstdel:'Binary search trees',llins:'Linked lists'};
+function mapLocal(lines){return lines.map(l=>({line:l,c:MAPRE.filter(([,re])=>re.test(l)).map(([id])=>id)}))}
+$('#sylFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('#sylTxt').value=t.slice(0,4000);toast('Syllabus loaded.')})};
+$('#sylForm').onsubmit=async e=>{e.preventDefault();const btn=$('#sylGo');btn.disabled=true;
+ const steps=$$('#sylSteps span'),mark=i=>steps.forEach((s,j)=>s.className=j<i?'done':j===i?'on':'');const out=$('#sylOut');
+ const lines=$('#sylTxt').value.split('\n').map(s=>s.trim()).filter(s=>/[a-z]/i.test(s)).slice(0,20);const exam=parseYmd($('#sylDate').value)||EXAM,mins=+$('#sylMin').value;
+ mark(0);out.innerHTML=`<p class="sumline">Reading ${lines.length} lines…</p>`;await sleep(RM?0:600);
+ mark(1);out.innerHTML='<p class="sumline">Mapping each line to concepts…</p>';
+ let mapped=null,by='Mapped on device (demo)';
+ if(CAP.sample){const j=await Promise.race([askJson(`Map each syllabus line to concept ids from this list: ${JSON.stringify(Object.keys(NAMES2))} (arr=arrays, llins=linked lists, stk=stacks, que=queues, rec=recursion, bt=binary trees, bstdel=binary search trees, avl=balanced/AVL trees, heap=heaps, graph=graphs). Lines that are titles or headers get []. Lines:\n${lines.map((l,i)=>`${i}: ${l}`).join('\n')}\nReturn JSON {"map":[[line index, [ids]], ...]}`),sleep(8000).then(()=>null)]);
+  if(j?.map?.length){mapped=lines.map((l,i)=>({line:l,c:((j.map.find(m=>m[0]===i)||[])[1]||[]).filter(id=>NAMES2[id])}));by='Mapped live by Claude'}}
+ if(!mapped){mapped=mapLocal(lines);await sleep(RM?0:700)}
+ mapped=mapped.filter(m=>m.c.length);
+ mark(2);out.innerHTML=`<p class="sumline">Finding verified moments for ${mapped.length} topics…</p>`;await sleep(RM?0:500);
+ mark(3);
+ const per=Math.max(1,Math.floor(mins/12)),avail=Math.max(1,daysTo(exam)-3);let total=0;
+ const rows=mapped.map(m=>{const ids=m.c,known=ids.every(id=>(S.mastery[id]??0)>=.85),sess=known?1:ids.reduce((a,id)=>a+(INDEX[id]&&['llins','stk','bstdel'].includes(id)?3:2),0);total+=sess;return{...m,known,sess}});
+ const need=Math.ceil(total/per),fits=need<=avail,span=fits?avail:need;let k=0;
+ const dayOf=j=>fits?Math.floor(j*avail/total):Math.floor(j/per);
+ rows.forEach(r=>{r.start=dayOf(k);k+=r.sess;r.end=dayOf(k-1)});const day=need,done=addD(Math.min(rows.length?rows[rows.length-1].end:0,daysTo(exam)));
+ out.innerHTML=`<p class="sumline">${mapped.length} topics · ${total} sessions · ${fits?`finished by ${fmtD(done)}, with a timed practice test on ${fmtD(addD(daysTo(exam)-3))}`:`${need-avail} days more than you have at ${mins} minutes a day. Try more minutes, or a later date`}.</p><p class="note" style="margin-bottom:12px">${by}. Moments come from the sample pilot index.</p><div class="course" id="course"></div>`;
+ const box=$('#course');
+ for(const [i,r] of rows.entries()){const el=document.createElement('div');el.className='crow'+(r.known?' known':'');
+  const links=r.c.map(id=>{const ix=INDEX[id];const v=ix?.res.find(x=>x.k==='video'&&x.at),b=ix?.res.find(x=>x.k==='book');return`${v?`<span class="tag t-rev">${ic('video')}Moment ${v.at}</span>`:`<span class="tag t-no">${ic('clock')}No verified moment yet</span>`}${b?`<span class="tag t-ch">${ic('book')}${esc(b.at.split(',')[0])}</span>`:'<span class="tag t-no">Chapter offered</span>'}${['llins','stk','bstdel'].includes(id)?`<span class="tag t-ch">${ic('nodes')}Visual</span>`:''}<span class="tag t-ch">${ic('check')}Check</span>`}).join('');
+  el.innerHTML=`<div><b>${esc(r.line)}</b><div class="lnk" style="margin-top:6px">${r.c.map(id=>`<span class="chip" style="min-height:30px">${esc(NAMES2[id])}${S.mastery[id]>0?` · ${Math.round(S.mastery[id]*100)}%`:''}</span>`).join('')}</div><div class="lnk">${r.known?`<span class="tag t-rev">${ic('check')}You know this. Quick review only</span>`:links}</div></div><div class="dt">${fmtD(addD(r.start)).split(',').slice(-1)[0].trim()}${r.end>r.start?`<br>to ${fmtD(addD(r.end)).split(',').slice(-1)[0].trim()}`:''}<br><span class="note">${r.sess} session${r.sess>1?'s':''}</span></div>`;
+  el.style.animationDelay='0ms';box.append(el);await sleep(RM?0:260)}
+ if(fits)box.insertAdjacentHTML('beforeend',`<div class="crow" style="border-color:var(--blue)"><div><b>Timed practice test and catch-up</b><p class="mute" style="margin-top:4px">The week before the exam, plus spare days in case you miss one.</p></div><div class="dt">${fmtD(addD(daysTo(exam)-3)).split(',').slice(-1)[0].trim()}</div></div>`);
+ steps.forEach(s=>s.className='done');btn.disabled=false;btn.innerHTML=ic('wand')+'Rebuild';
+ box.insertAdjacentHTML('afterend',`<div class="row" style="margin-top:14px"><button class="btn" id="sylStart">${ic('play')}Start the first session</button><button class="btn ghost" id="sylCopy">${ic('copy')}Copy the plan</button></div>`);
+ $('#sylStart').onclick=()=>{const first=rows.find(r=>!r.known);const id=first?.c.find(x=>L[x])||'bstdel';openLesson(id)};
+ $('#sylCopy').onclick=async()=>{const t=rows.map(r=>`${fmtD(addD(r.start))}: ${r.line} (${r.sess} sessions)`).join('\n');try{await navigator.clipboard.writeText(t);toast('Plan copied.')}catch{toast('Copy was blocked here.')}};
+};
+
+/* ========== onboarding ========== */
+const OB={i:0,sub:'dsa',age:'18',date:ymd(EXAM),lvl:'basics'};
+function renderOnb(){const i=OB.i,card=$('#onbCard');$('#onbStep').textContent=`Step ${i+1} of 3`;$('#onbDots').innerHTML=[0,1,2].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('');
+ const segs=(name,opts)=>`<div class="seg" role="group">${opts.map(([v,l,dis])=>`<button type="button" data-${name}="${v}" aria-pressed="${OB[name]===v}" ${dis?'disabled':''}>${l}</button>`).join('')}</div>`;
+ if(i===0)card.innerHTML=`<h2>What are you studying?</h2><p class="mute" style="margin:6px 0 16px">Start with one subject. More open after the pilot.</p>${segs('sub',[['dsa','Data structures and algorithms'],['calc','Calculus · soon',1],['bio','Biology · soon',1]])}<h3 style="margin:24px 0 10px">Your age</h3>${segs('age',[['16','16 or 17'],['18','18 to 25'],['26','26 or older']])}<p class="note" id="ageNote" style="margin-top:10px">${OB.age==='16'?'For 16 and 17 year olds, adaptive memory starts off. Where the law requires it, a parent confirms consent before it can be turned on. No ads, no public profile.':'Adults get full memory, which you can see, edit and delete any time.'}</p>`;
+ if(i===1)card.innerHTML=`<h2>By when?</h2><p class="mute" style="margin:6px 0 16px">Your plan works backwards from this date.</p><div class="fld"><label for="obDate">Exam or goal date</label><input type="date" id="obDate" value="${OB.date}"></div><div class="row" style="margin-top:12px"><button type="button" class="chip" data-dd="14">In 2 weeks</button><button type="button" class="chip" data-dd="${daysTo(EXAM)}">${fmtD(EXAM)}</button><button type="button" class="chip" data-dd="0">No deadline</button></div>`;
+ if(i===2)card.innerHTML=`<h2>How confident are you right now?</h2><p class="mute" style="margin:6px 0 16px">A rough answer is fine. StudyCompass adjusts after your first few checks.</p>${segs('lvl',[['new','New to it'],['basics','I know the basics'],['revise','Revising for an exam']])}<p class="mute" style="margin-top:18px">Want a sharper start? <button type="button" class="btn sm ghost" id="obQuiz">Take the 2-minute placement quiz</button></p>`;
+ card.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:24px;justify-content:space-between"><button class="btn ghost" id="obBack" ${i?'':'hidden'}>Back</button><button class="btn" id="obNext">${i<2?'Continue':ic('compass')+'Build my path'}</button></div>`);
+ $$('#onbCard .seg button').forEach(b=>b.onclick=()=>{const k=Object.keys(b.dataset)[0];OB[k]=b.dataset[k];renderOnb()});
+ $$('#onbCard [data-dd]').forEach(b=>b.onclick=()=>{OB.date=+b.dataset.dd?ymd(addD(+b.dataset.dd)):'';$('#obDate').value=OB.date});
+ $('#obDate')?.addEventListener('change',e=>OB.date=e.target.value);
+ $('#obQuiz')&&($('#obQuiz').onclick=()=>startCheck('review'));
+ $('#obBack').onclick=()=>{OB.i--;renderOnb()};
+ $('#obNext').onclick=()=>{if(OB.i<2){OB.i++;renderOnb();$('#onbCard h2').focus?.();return}S.onb={...OB};if(OB.age==='16')S.memOn=false;save();go('home');toast(OB.age==='16'?'Your path is ready. Memory is off until consent is confirmed.':'Your path is ready. Start with today’s 5-minute review.')}}
+enter.welcome=()=>{OB.i=0;renderOnb()};
+
+/* ========== boot ========== */
+hydrate();drawCompass();liveUi();
+const hot=window.claude?.hot;
+const boot=d=>{if(d?.h)Object.assign(HIST,d.h);show()};
+hot?.snapshot?.(()=>({h:Object.fromEntries(Object.entries(HIST).map(([k,v])=>[k,v.filter(m=>!m.pending)]))}));
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>

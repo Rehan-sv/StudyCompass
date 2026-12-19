@@ -1,0 +1,22 @@
+name: Feature idea
+description: Suggest something that would help learners.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The learner's problem
+      description: Who is stuck, and on what? Describe the problem before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step of the loop does it help?
+      options: [Find, Teach, Check, Remember, Guide, Not sure]

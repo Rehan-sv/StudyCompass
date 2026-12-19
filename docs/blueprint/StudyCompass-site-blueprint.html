@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyCompass site blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--p1:#0b0c0a;--p2:#141612;--ink:#f1f0ea;--dim:rgba(241,240,234,.62);--faint:rgba(241,240,234,.14);--acc:#d4ff3a;--f:#f1f0ea;--t:#7cc8ff;--i:#d4ff3a;--sans:'Geist','Inter',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:24px}
+p{margin:0}
+.dim{color:var(--dim)}
+header{padding:40px 0 18px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;margin-bottom:28px}
+.brand i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2b2f25,#0c0d0b 70%)}
+.lede{max-width:64ch;margin-top:14px;font-size:17px;color:var(--dim)}
+.lede b{color:var(--ink);font-weight:500}
+
+/* nav + filters */
+.bar{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--faint)}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-top:10px;padding-bottom:10px}
+.links{display:flex;gap:16px;font-size:14px;white-space:nowrap}
+.links a{text-decoration:none;color:var(--dim);flex:none;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.seg{display:flex;border:1px solid var(--faint);border-radius:99px;padding:3px}
+.seg button{background:none;border:0;color:var(--dim);font:13px var(--sans);padding:0 12px;min-height:38px;border-radius:99px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.seg button[aria-pressed=true]{background:var(--p2);color:var(--ink)}
+.seg button:focus-visible,.b:focus-visible,.it:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.d-f{background:var(--f)}.d-t{background:var(--t)}.d-i{background:var(--i)}
+
+/* sitemap hero */
+.map{margin:22px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4.2fr);gap:14px;align-items:stretch}
+.col{background:var(--p1);border:1px solid var(--faint);border-radius:18px;padding:16px}
+.col h4,.sh{margin:0 0 12px;font:500 13px var(--sans);color:var(--dim)}
+.chain{display:flex;flex-direction:column;gap:8px}
+.node{display:block;text-decoration:none;background:var(--p2);border:1px solid var(--faint);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.3;transition:border-color .3s}
+.node:hover{border-color:var(--acc)}
+.node small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+.node.built small{color:var(--acc)}
+.arrow{color:var(--dim);text-align:center;font-size:13px;line-height:1}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.loop::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:1px;background:linear-gradient(90deg,var(--acc),rgba(212,255,58,.25))}
+.st{position:relative;display:flex;flex-direction:column;gap:8px}
+.st .lab{display:flex;align-items:center;gap:8px;height:46px;font-size:18px;font-weight:500;letter-spacing:-.02em}
+.st .lab b{width:30px;height:30px;border-radius:50%;background:#000;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:500 13px var(--mono);flex:none}
+.st p{font-size:13px;color:var(--dim);line-height:1.4;min-height:3em}
+.back{font-size:13px;color:var(--dim);text-align:right;margin-top:10px}
+.back span{color:var(--acc)}
+.under{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border:1px solid var(--faint);border-radius:99px;padding:5px 11px;text-decoration:none;background:var(--p2)}
+.chip.later{border-style:dashed;color:var(--dim);background:none}
+.note{font-size:13px;color:var(--dim);margin-top:10px}
+
+/* page sections */
+section{padding:56px 0 8px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.sec-head p{max-width:60ch;color:var(--dim)}
+.pg{border-top:1px solid var(--faint);padding:30px 0}
+.pghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.pghead .job{color:var(--dim)}
+.pghead .job b{color:var(--ink);font-weight:500}
+.tag{font:500 13px var(--sans);color:var(--acc);border:1px solid rgba(212,255,58,.35);border-radius:99px;padding:2px 10px}
+.pgbody{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.frame{position:sticky;top:76px;background:var(--p1);border:1px solid var(--faint);border-radius:16px;overflow:hidden}
+.chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--faint);font-size:13px;color:var(--dim)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+.chrome span{margin-left:8px;background:var(--p2);border-radius:6px;padding:1px 10px;flex:1;max-width:280px;font-family:var(--mono);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wf{display:grid;gap:8px;padding:10px;grid-auto-rows:minmax(64px,auto)}
+.sb{background:repeating-linear-gradient(180deg,var(--p2) 0 18px,transparent 18px 26px);border-radius:8px;opacity:.7}
+.b{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.3;display:flex;gap:7px;align-items:flex-start;background:rgba(255,255,255,.035);border:1px solid var(--faint);transition:opacity .3s,border-color .3s,background .3s}
+.b .n{font:500 13px var(--mono);opacity:.75}
+.b.k-f{border-color:rgba(241,240,234,.28)}
+.b.k-t{border-color:rgba(124,200,255,.5);background:rgba(124,200,255,.06)}
+.b.k-i{border-color:rgba(212,255,58,.55);background:rgba(212,255,58,.07)}
+.b.k-f .n{color:var(--f)}.b.k-t .n{color:var(--t)}.b.k-i .n{color:var(--i)}
+.b.ph-Later{border-style:dashed}
+.b.main{border-style:dashed;justify-content:center;align-items:center;color:var(--dim);cursor:default}
+.b.hot,.it.hot{border-color:var(--ink);background:rgba(255,255,255,.09)}
+.off{opacity:.18}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.it{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 8px;padding:9px 10px;border:1px solid transparent;border-radius:10px;cursor:pointer;transition:opacity .3s,border-color .3s,background .3s}
+.it .n{font:500 13px var(--mono);padding-top:2px}
+.it.k-f .n{color:var(--f)}.it.k-t .n{color:var(--t)}.it.k-i .n{color:var(--i)}
+.it h5{margin:0;font-size:15px;font-weight:500}
+.it p{grid-column:2;font-size:14px;color:var(--dim);line-height:1.45}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pill{font-size:13px;color:var(--dim);border:1px solid var(--faint);border-radius:6px;padding:0 7px;display:inline-flex;align-items:center;gap:5px}
+.beh{margin-top:16px;background:var(--p1);border:1px solid rgba(124,200,255,.25);border-radius:12px;padding:12px 14px}
+.beh h6{margin:0 0 8px;font:500 13px var(--sans);color:var(--t)}
+.beh ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.beh li{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;transition:opacity .3s}
+.beh li .pill{font-size:13px}
+
+/* tech map */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{background:var(--p1);border:1px solid var(--faint);border-radius:16px;padding:16px}
+.layer.api{border-color:rgba(124,200,255,.35)}
+.layer h4{margin:0 0 4px;font-size:17px;font-weight:500}
+.layer > p{font-size:14px;color:var(--dim);margin-bottom:10px}
+.svcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.svc{background:var(--p2);border:1px solid rgba(124,200,255,.3);border-radius:12px;padding:12px}
+.svc h5{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--t)}
+.svc ul{margin:0;padding-left:16px;font-size:14px;color:var(--dim)}
+.svc .used{font-size:13px;margin-top:8px;color:var(--ink)}
+.down{text-align:center;color:var(--dim);font-size:13px}
+
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.phase{background:var(--p1);border:1px solid var(--faint);border-radius:16px;padding:16px}
+.phase h4{margin:0;font-size:20px;font-weight:500}
+.phase .wk{font-size:13px;color:var(--acc);margin:2px 0 10px}
+.phase ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.phase li{display:flex;gap:8px;align-items:baseline}
+.phase li .dot{transform:translateY(-1px)}
+.phase li small{color:var(--dim);font-size:13px}
+.count{display:flex;gap:16px;margin-top:4px;font-size:13px;color:var(--dim)}
+.count b{font-size:28px;color:var(--ink);font-weight:500;letter-spacing:-.03em;display:block}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--dim);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--faint)}
+td{padding:8px 10px;border-bottom:1px solid rgba(241,240,234,.07);vertical-align:top}
+td:first-child{font-weight:500}
+.tw{background:var(--p1);border:1px solid var(--faint);border-radius:16px;padding:6px}
+footer{padding:48px 0 60px;color:var(--dim);font-size:13px}
+
+@media(max-width:900px){
+ .bar{position:static}
+ .map{grid-template-columns:minmax(0,1fr)}
+ .chain{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .chain .node{flex:1 1 120px}
+ .chain .arrow{transform:rotate(-90deg)}
+ .pgbody{grid-template-columns:minmax(0,1fr)}
+ .frame{position:static}
+ .svcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .under,.phases{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:620px){
+ .loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .loop::before{display:none}
+ .svcs{grid-template-columns:minmax(0,1fr)}
+ .filters{margin-left:0}
+ .b{font-size:13px;padding:7px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--faint)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim);font-weight:400}.stack td:empty{display:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="w">
+ <div class="brand"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l3 9-3 9-3-9z" fill="#d4ff3a"/><path d="M12 12l3 9-3-1.5z" fill="#f1f0ea" opacity=".5"/></svg></i>StudyCompass</div>
+ <h1>Every screen is one step of the learning loop</h1>
+ <p class="lede">This is the layout plan before any backend: <b>which pages exist, what sits where on each one, and what powers it</b>. The cover and login are built. Everything after login is mapped below, with each feature, tech piece and innovative idea placed on a page and tagged with its build phase.</p>
+</header>
+
+<div class="bar">
+ <div class="w">
+  <nav class="links scroll" aria-label="Sections"><a href="#sitemap">Sitemap</a><a href="#screens">Screens</a><a href="#tech">Tech map</a><a href="#phases">Build order</a><a href="#inventory">Full list</a></nav>
+  <div class="filters">
+   <div class="seg" role="group" aria-label="Show kind" id="fk">
+    <button data-v="all" aria-pressed="true">All</button>
+    <button data-v="f" aria-pressed="false"><i class="dot d-f"></i>Features</button>
+    <button data-v="t" aria-pressed="false"><i class="dot d-t"></i>Tech</button>
+    <button data-v="i" aria-pressed="false"><i class="dot d-i"></i>Innovative</button>
+   </div>
+   <div class="seg" role="group" aria-label="Show phase" id="fp">
+    <button data-v="all" aria-pressed="true">Any phase</button>
+    <button data-v="MVP" aria-pressed="false">MVP</button>
+    <button data-v="Pilot" aria-pressed="false">Pilot</button>
+    <button data-v="Later" aria-pressed="false">Later</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<main class="w">
+ <div id="sitemap" class="map">
+  <div class="col">
+   <h4>Before login</h4>
+   <div class="chain">
+    <a class="node built" href="#sitemap">Cover<small>Built · 3D scroll story</small></a>
+    <div class="arrow">↓</div>
+    <a class="node built" href="#sitemap">Log in / Sign up<small>Built · email and password</small></a>
+    <div class="arrow">↓</div>
+    <a class="node" href="#p-onboard">Onboarding<small>3 questions, first time only</small></a>
+    <div class="arrow">↓</div>
+    <a class="node" href="#p-shell">App shell<small>Lands on Home</small></a>
+   </div>
+  </div>
+  <div class="col">
+   <h4>Main app: the five steps, left to right</h4>
+   <div class="loop" id="loop"></div>
+   <p class="back">Guide sends the learner <span>back to Find</span> with the next topic, so the loop repeats and memory sharpens it each time.</p>
+   <div class="under">
+    <div><p class="sh">On every page</p><div class="chips"><a class="chip" href="#p-shell">Sidebar and top bar</a><a class="chip" href="#p-settings">Settings</a></div></div>
+    <div><p class="sh">Pop-ups over any page</p><div class="chips"><span class="chip">Quick search</span><span class="chip">Shortcuts</span><span class="chip">Report an error</span><span class="chip">Proof of learning</span><span class="chip later">Talk it through</span><span class="chip">Help in distress</span></div></div>
+    <div><p class="sh">Later pages</p><div class="chips"><span class="chip later">Teacher space</span><span class="chip later">Parent dashboard</span><span class="chip later">Friends and challenges</span><span class="chip later">Campus admin</span><span class="chip later">Phone app</span></div></div>
+   </div>
+  </div>
+ </div>
+ <p class="note">Dashed means later. Phases follow the spec’s build order: MVP is weeks 4 to 10, Pilot is weeks 11 to 16, Later is week 17 on. The placement on each page is a proposal to react to, not a final design.</p>
+
+ <section id="screens">
+  <div class="sec-head"><h2>Screen by screen</h2><p>Each wireframe shows the page’s blocks in place. Numbers match the list beside it. Tap a block or a list item to pair them. The blue box under each list is what runs behind the page once the backend is added.</p></div>
+  <div id="pages"></div>
+ </section>
+
+ <section id="tech">
+  <div class="sec-head"><h2>Which page calls which service</h2><p>The browser only talks to one API server. It builds every prompt from the learner’s memory and verified sources, then calls the service the page needs. No keys ever reach the browser.</p></div>
+  <div class="layers">
+   <div class="layer"><h4>Web app</h4><p>Next.js and React, an animation library for meaningful motion, streaming text, reduced-motion fades, keyboard shortcuts, works on phones.</p><div class="chips" id="webchips"></div></div>
+   <div class="down">↓ every request</div>
+   <div class="layer api"><h4>API server (TypeScript)</h4><p>Sign-in and age bands, memory summary of about 300 words per topic, prompt and citation rules, rate limits and free-tier caps, all API keys.</p>
+    <div class="svcs" id="svcs"></div>
+   </div>
+   <div class="down">↓</div>
+   <div class="layer"><h4>Data and outside services</h4><p>Where the facts live. Locations always come from here, never from the model.</p>
+    <div class="chips"><span class="chip">PostgreSQL + pgvector</span><span class="chip">Redis cache and job queue</span><span class="chip">Index workers</span><span class="chip">Reviewed segment index</span><span class="chip">Book and docs index</span><span class="chip">YouTube Data API</span><span class="chip">Official YouTube player</span><span class="chip">Gemini video understanding</span><span class="chip">LLM providers: Claude, GPT, Gemini</span><span class="chip later">Gemini Live voice</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="phases">
+  <div class="sec-head"><h2>What gets built when</h2><p>Every item on the screens above, sorted by phase. The filters at the top apply here too.</p></div>
+  <div class="phases" id="phaselist"></div>
+ </section>
+
+ <section id="inventory">
+  <div class="sec-head"><h2>Everything in one list</h2><p id="invcount">Every feature, tech piece and idea, with the page and spot it lives on.</p></div>
+  <div class="tw scroll"><table class="stack"><thead><tr><th>Item</th><th>Kind</th><th>Page</th><th>Phase</th><th>Backend</th></tr></thead><tbody id="inv"></tbody></table></div>
+ </section>
+</main>
+
+<footer class="w">Built from the StudyCompass product spec of Dec 16, 2026. Sample labels such as “BST deletion” and “6:42” come from the spec’s main flow.</footer>
+
+<script>
+{
+const SV={nav:'Topic Navigator',tut:'Tutor and grading',vis:'Visual engine',mem:'Memory and planner',api:'API server'};
+const KN={f:'Feature',t:'Tech',i:'Innovative'};
+const LOOP=[
+ ['Find','Ask once, get the exact moment or page',['home','nav']],
+ ['Teach','Explained with the source beside it, then animated',['lesson','sandbox']],
+ ['Check','A short quiz, graded, mistakes explained',['check']],
+ ['Remember','What you know, what you miss, what helped',['progress']],
+ ['Guide','Next topic, reviews before you forget, the plan',['plan']]
+];
+/* blocks: [area, label, kind, phase, description]   behind: [label, service, phase] */
+const P=[
+{id:'onboard',name:'Onboarding',url:'/welcome',job:'Say what you’re studying and by when',sb:0,
+ areas:['step step step','q1 q2 q3','quiz quiz con'],
+ blocks:[
+ ['step','One question per screen','f','MVP','Three short steps with a progress line. Sign-up to a verified video in under a minute.'],
+ ['q1','What are you studying?','f','MVP','Subject and course, such as DSA. Starts the topic map.'],
+ ['q2','By when?','f','MVP','Exam or goal date. Shapes the study plan.'],
+ ['q3','How confident are you?','f','MVP','Current level. Sets explanation depth on day one.'],
+ ['quiz','Optional 2-minute placement quiz','f','MVP','Seeds mastery scores so Home can suggest the right first topic.'],
+ ['con','Age band and consent','f','Pilot','Date of birth sets the band. 16 and 17 year olds get a minor account, parent consent where the law needs it, memory off by default.']],
+ behind:[['Learner record: goals, exam dates, settings','api','MVP'],['Minor consent flow','api','Pilot'],['Initial mastery from placement quiz','mem','MVP']]},
+{id:'shell',name:'App shell',url:'every page',job:'Get anywhere in one tap or one key',sb:0,
+ areas:['side srch due strk voice prof','side main main main main main','side main main main main main','side pop pop pop pop pop'],
+ blocks:[
+ ['side','Sidebar navigation','f','MVP','Home, Navigator, Lesson, Sandbox, Check, Progress, Plan, Settings. Becomes a bottom tab bar on phones.'],
+ ['srch','Quick search (⌘K)','f','MVP','Jump to any topic, page or past lesson from the keyboard.'],
+ ['due','Reviews due','f','Pilot','Badge with the number of spaced reviews waiting today.'],
+ ['strk','Streak','f','Later','Daily streak. Friend challenges only between approved connections for minors.'],
+ ['voice','Talk it through','i','Later','Live voice tutor you can interrupt, looking at the same sandbox as you.'],
+ ['prof','Profile menu','f','MVP','Account, plan, memory settings, sign out.'],
+ ['main','Page content goes here','f','MVP',''],
+ ['pop','Pop-ups: shortcuts (?), report an error, proof of learning, help in distress','f','MVP','Open over any page. “This is wrong” goes to the review queue; distress words show age-appropriate help.']],
+ behind:[['Streaming answers and source cards','api','MVP'],['Motion with meaning, 60 fps, reduced-motion fades','api','MVP'],['Gemini Live API voice sessions','tut','Later'],['Error report review queue','api','Pilot']]},
+{id:'home',name:'Home',url:'/home',job:'Type what you want to learn',sb:1,
+ areas:['side ask ask ask','side sug sug sug','side cont rev fc','side plan strk strk'],
+ blocks:[
+ ['ask','“What do you want to learn?” box','f','MVP','The one input. Accepts typing, a pasted or photographed problem, and later voice. First words back in under 1 second.'],
+ ['sug','Suggestion chips','f','MVP','Next topics from the plan and the topic map, so the box is never blank.'],
+ ['cont','Continue where you left off','f','MVP','Reopens the last lesson at the exact second.'],
+ ['rev','Reviews due today','f','Pilot','“4 reviews due”, done in under 5 minutes. Each answer updates mastery.'],
+ ['fc','Forgetting nudge','i','Pilot','“You’ll start forgetting BST deletion around Friday. A 3-minute review today keeps it.”'],
+ ['plan','Today’s plan','f','Pilot','The day’s slice of the study plan, with catch-up after missed days.'],
+ ['strk','Streak and friend challenge','f','Later','Habit loop borrowed from Gizmo and Duolingo.']],
+ behind:[['Request understanding (small, fast model)','nav','MVP'],['Due reviews from the FSRS schedule','mem','Pilot'],['Photo of a problem to text','tut','Pilot']]},
+{id:'nav',name:'Topic Navigator',url:'/find?q=bst+delete',job:'Pick a source',sb:1,
+ areas:['side q q q','side filt cards trust','side filt cards moment','side none none rep'],
+ blocks:[
+ ['q','Your question, understood','f','MVP','Editable chips: topic, sub-question, level, format, length. Fix a chip and results update.'],
+ ['filt','Filters','f','MVP','Video, book, docs, course page, length.'],
+ ['cards','3 to 5 source cards','f','MVP','Title, creator, verified time or page, length, why it matched, licence. Cards appear one by one as each is verified.'],
+ ['trust','Verified location label','i','MVP','“Reviewed by a person”, “Creator chapter”, “Found by AI, checked”. Verified or silent.'],
+ ['moment','Moment Finder','i','Pilot','For videos not in the index, AI watches the top candidates and returns the start and end of the exact sub-topic.'],
+ ['none','Nothing verified fallback','f','MVP','“Whole video, no exact time verified” or the whole chapter, never a guessed time.'],
+ ['rep','This is wrong','f','Pilot','Report on every card. Fixes update the segment for everyone.']],
+ behind:[['Query parsing (fast model)','nav','MVP'],['Topic map widens the query','nav','MVP'],['Reviewed segment index search','nav','MVP'],['YouTube Data API search to fill gaps','nav','MVP'],['Gemini video understanding for timestamps','nav','Pilot'],['Location verifier','nav','MVP'],['Ranking: topic match, learning signal, personal fit','nav','Pilot'],['Book and docs section index','nav','MVP']]},
+{id:'lesson',name:'Lesson',url:'/learn/bst-delete',job:'Understand the concept',sb:1,
+ areas:['side src src chat','side src src cite','side ok aud cite','side next next back'],
+ blocks:[
+ ['src','Video at 6:42, or the book section','t','MVP','Official YouTube player starting at the verified second, or the publisher’s page with a short quote and licence.'],
+ ['ok','Was this the right moment?','f','MVP','One tap. Confirmations strengthen the index; corrections go to a reviewer.'],
+ ['aud','Audio overview','f','Later','Listen to the topic on the commute.'],
+ ['chat','Tutor chat','f','MVP','Answer first with a short worked example, then one quick check. Streams as it writes.'],
+ ['cite','Sources and trust labels on every claim','i','MVP','“From your source”, “General explanation”, “Not verified”. Every claim opens a page or timestamp.'],
+ ['next','Show me visually · Check me','f','MVP','The two ways forward: open the sandbox on this example, or go to the quiz.'],
+ ['back','Explain it back','i','Pilot','Explain it in your own words, typed or spoken. The tutor finds the exact mistake and re-teaches only that.']],
+ behind:[['Teaching model (stronger model)','tut','MVP'],['Provider layer: Claude, GPT or Gemini','tut','MVP'],['Memory summary in every prompt','mem','MVP'],['Locations swapped in from the database only','tut','MVP'],['Unsupported-claim check after writing','tut','MVP'],['Prompt caching for rules and topic map','tut','MVP']]},
+{id:'sandbox',name:'Visual sandbox',url:'/sandbox/linked-list',job:'Watch it work, then try your own input',sb:1,
+ areas:['side stage stage inp','side stage stage code','side ctrl pred teach','side mine mine teach'],
+ blocks:[
+ ['stage','Animation stage','f','MVP','Arrays, linked lists and stacks first; trees in the pilot; graphs, heaps and sorting later.'],
+ ['inp','Your own input','f','MVP','Type your own array or list and watch the algorithm run on it.'],
+ ['code','What the code is doing','f','MVP','The current line highlighted beside each step.'],
+ ['ctrl','Play, pause, step back, speed','f','MVP','Full control of every step.'],
+ ['pred','Predict, then watch','i','MVP','Pauses before key steps: “Where does head point next?” Wrong guesses feed the mistake record.'],
+ ['teach','Teach the AI','i','MVP','Pip, an AI student, makes a real learner’s mistake. You find the step where it goes wrong.'],
+ ['mine','Your own code, animated','i','Pilot','Paste your code, see exactly what it does to memory, side by side with the correct version.']],
+ behind:[['Scene plan written by the model','vis','MVP'],['Structure simulators reject impossible steps','vis','MVP'],['Step renderer at 60 fps','vis','MVP'],['Safe code runner','vis','Pilot'],['Misconception finder for pasted code','tut','Pilot']]},
+{id:'check',name:'Check',url:'/check/bst-delete',job:'Answer 3 to 5 questions',sb:1,
+ areas:['side dots dots dots','side q q hint','side q q hint','side why why res'],
+ blocks:[
+ ['dots','Progress, 1 of 5','f','MVP','Shows how many are left.'],
+ ['q','One question at a time','f','MVP','Multiple choice, short answer or code. Each wrong option maps to a known mistake.'],
+ ['hint','Hints before answers','f','MVP','Help fades as mastery grows. Graded homework never gets a full answer.'],
+ ['why','Why that was wrong','f','MVP','An explanation of each mistake, right away.'],
+ ['res','Result and re-teach','f','MVP','Re-explains only the missed case, then schedules a review in 2 days.']],
+ behind:[['Short-answer grading (fast model)','tut','MVP'],['Code answers run against tests','vis','MVP'],['Mistake tagging against each topic’s list','mem','MVP'],['Mastery update, weighted by recency','mem','MVP'],['Reviewed question bank','api','MVP']]},
+{id:'progress',name:'Progress and memory',url:'/progress',job:'See what you know and what’s next',sb:1,
+ areas:['side head head head','side kpi kpi kpi','side map map det','side fc fc know','side proof proof know'],
+ blocks:[
+ ['head','What you know, in one sentence','f','Pilot','“You know 7 of 12 core concepts. BST deletion needs a review by Friday.”'],
+ ['kpi','Key numbers','f','Pilot','Concepts mastered, reviews done, streak, time studied.'],
+ ['map','Concept map coloured by mastery','f','Pilot','Not yet, started, getting there, mastered. Tap a concept for detail.'],
+ ['det','Concept detail','f','Pilot','Mastery, known mistakes, and which sources and formats helped on this concept.'],
+ ['fc','Forgetting forecast','i','Pilot','Recall chance per concept over the next two weeks, with a 3-minute review button.'],
+ ['know','What StudyCompass knows about you','f','Pilot','Every memory item in plain words, with edit, export and delete.'],
+ ['proof','Proof of learning','i','Pilot','Export what you studied, which sources, and what you answered without AI help, to show a teacher.']],
+ behind:[['Mastery, mistake and format-outcome records','mem','MVP'],['FSRS forgetting model','mem','Pilot'],['Export and delete everything','api','Pilot']]},
+{id:'plan',name:'Study plan',url:'/plan',job:'Know what to study each day until the exam',sb:1,
+ areas:['side up up goal','side path path goal','side week week exam'],
+ blocks:[
+ ['up','Upload syllabus or exam topics','i','Pilot','Syllabus to course in one minute: every line mapped to concepts.'],
+ ['goal','Exam date and goal','f','Pilot','Set or change the target; the plan reshuffles.'],
+ ['path','Generated course path','i','Pilot','For each topic: the best verified moment, a book section, a sandbox and a check.'],
+ ['week','Week calendar','f','Pilot','Day by day sessions from mastery gaps, short sessions, catch-up after missed days.'],
+ ['exam','Exam mode','f','Later','Timed practice test the week before the exam.']],
+ behind:[['Syllabus to concepts (model + topic map)','nav','Pilot'],['Plan builder from mastery gaps','mem','Pilot'],['Moment Finder run per topic','nav','Pilot']]},
+{id:'settings',name:'Settings and account',url:'/settings',job:'Stay in control',sb:1,
+ areas:['side prof prof bill','side mem ai bill','side mot keys help','side data data help'],
+ blocks:[
+ ['prof','Profile and goals','f','MVP','Name, subject, exam dates.'],
+ ['bill','Plan and billing','f','Later','Free, Pro and Campus. Trial reminders and one-tap cancel.'],
+ ['mem','Memory on or off','f','MVP','Clear explanation of what it stores. Off by default for minors.'],
+ ['ai','AI feature switches','f','Pilot','Every AI feature has an off switch.'],
+ ['mot','Reduced motion','f','MVP','Follows the system setting; fades instead of movement.'],
+ ['keys','Keyboard shortcuts','f','MVP','Every action has a key.'],
+ ['help','Talk to a human','f','Later','Support from a real person.'],
+ ['data','Export or delete all data','f','Pilot','Everything StudyCompass holds, in one tap.']],
+ behind:[['Settings and plan limits','api','MVP'],['Payments and trial reminders','api','Later']]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+
+$('#loop').innerHTML=LOOP.map(([t,d,ids],i)=>`<div class="st"><div class="lab"><b>${i+1}</b>${t}</div><p>${d}</p>${ids.map(id=>`<a class="node" href="#p-${id}">${byId[id].name}<small>${byId[id].job}</small></a>`).join('')}</div>`).join('');
+
+const stepOf=id=>{const s=LOOP.find(l=>l[2].includes(id));return s?s[0]:(id==='onboard'?'Before login':'Every page')};
+const pill=(k,ph,svc)=>`<span class="pill"><i class="dot d-${k}"></i>${KN[k]}</span><span class="pill">${ph}</span>${svc?`<span class="pill">${SV[svc]}</span>`:''}`;
+
+$('#pages').innerHTML=P.map(p=>{
+ const cols=p.areas[0].split(' ');
+ const tpl=(cols[0]==='side'?(p.id==='shell'?'minmax(70px,.8fr) ':'26px '):'')+`repeat(${cols.length-(cols[0]==='side'?1:0)},minmax(0,1fr))`;
+ const shown=p.blocks.filter(b=>b[0]!=='main');
+ const num=b=>shown.indexOf(b)+1;
+ const wf=(cols[0]==='side'&&p.id!=='shell'?'<div class="sb" style="grid-area:side" aria-hidden="true"></div>':'')+p.blocks.map(b=>b[0]==='main'
+  ?`<div class="b main" style="grid-area:main">${esc(b[1])}</div>`
+  :`<button class="b k-${b[2]} ph-${b[3]}" style="grid-area:${b[0]}" data-id="${p.id}-${b[0]}" data-k="${b[2]}" data-ph="${b[3]}"><span class="n">${num(b)}</span><span>${esc(b[1])}</span></button>`).join('');
+ const list=shown.map(b=>`<li class="it k-${b[2]}" tabindex="0" data-id="${p.id}-${b[0]}" data-k="${b[2]}" data-ph="${b[3]}"><span class="n">${num(b)}</span><h5>${esc(b[1])}</h5><p>${esc(b[4])}</p><div class="meta">${pill(b[2],b[3])}</div></li>`).join('');
+ const beh=p.behind.map(x=>`<li data-k="t" data-ph="${x[2]}"><span>${esc(x[0])}</span><span class="pill">${SV[x[1]]}</span><span class="pill">${x[2]}</span></li>`).join('');
+ return `<article class="pg" id="p-${p.id}"><div class="pghead"><h3>${p.name}</h3><span class="tag">${stepOf(p.id)}</span><span class="job">One job: <b>${p.job}</b></span></div>
+ <div class="pgbody"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span>studycompass.app${p.url.startsWith('/')?esc(p.url):' · '+esc(p.url)}</span></div><div class="wf" style="grid-template-columns:${tpl};grid-template-areas:${p.areas.map(a=>`'${a}'`).join(' ')}">${wf}</div></div>
+ <div><ol class="items">${list}</ol><div class="beh"><h6>Behind this page (tech)</h6><ul>${beh}</ul></div></div></div></article>`;
+}).join('');
+
+/* flat list of everything */
+const ALL=[];
+P.forEach(p=>{p.blocks.filter(b=>b[0]!=='main').forEach(b=>ALL.push({l:b[1],k:b[2],ph:b[3],pg:p.name,svc:''}));p.behind.forEach(x=>ALL.push({l:x[0],k:'t',ph:x[2],pg:p.name,svc:SV[x[1]]}))});
+
+$('#webchips').innerHTML=P.map(p=>`<a class="chip" href="#p-${p.id}">${p.name}</a>`).join('');
+const SVD={nav:['Parse the request','Search index, partners, open lectures, YouTube','Verify locations','Rank and explain why'],tut:['Teaching answers with citations','Hints, quizzes, grading','Mistake tagging','Provider switch and caching'],vis:['Check the scene plan','Simulate each structure','Render steps','Run learner code safely'],mem:['Mastery and mistakes','What helped this learner','FSRS review schedule','Study plan and syllabus']};
+$('#svcs').innerHTML=Object.keys(SVD).map(k=>{const pages=[...new Set(P.filter(p=>p.behind.some(x=>x[1]===k)).map(p=>p.name))];return `<div class="svc"><h5>${SV[k]}</h5><ul>${SVD[k].map(s=>`<li>${s}</li>`).join('')}</ul><p class="used">Used by: ${pages.join(', ')}</p></div>`}).join('');
+
+const PH=[['MVP','Weeks 4 to 10 · the full loop on 3 topics'],['Pilot','Weeks 11 to 16 · 30 to 50 students'],['Later','Week 17 on · grow']];
+let fk='all',fp='all';
+const ok=(k,ph)=>(fk==='all'||fk===k)&&(fp==='all'||fp===ph);
+function render(){
+ document.querySelectorAll('[data-k][data-ph]').forEach(e=>e.classList.toggle('off',!ok(e.dataset.k,e.dataset.ph)));
+ const rows=ALL.filter(a=>ok(a.k,a.ph));
+ $('#inv').innerHTML=rows.map(a=>`<tr><td>${esc(a.l)}</td><td><span class="pill"><i class="dot d-${a.k}"></i>${KN[a.k]}</span></td><td>${esc(a.pg)}</td><td>${a.ph}</td><td>${esc(a.svc)}</td></tr>`).join('');
+ const c=k=>ALL.filter(a=>a.k===k).length;
+ $('#invcount').textContent=`Showing ${rows.length} of ${ALL.length}: ${c('f')} features, ${c('t')} tech pieces and ${c('i')} innovative ideas across ${P.length} screens.`;
+ $('#phaselist').innerHTML=PH.map(([ph,wk])=>{const its=ALL.filter(a=>a.ph===ph&&ok(a.k,a.ph));const n=k=>its.filter(a=>a.k===k).length;
+  return `<div class="phase"><h4>${ph}</h4><p class="wk">${wk}</p><div class="count"><span><b>${n('f')}</b>features</span><span><b>${n('t')}</b>tech</span><span><b>${n('i')}</b>innovative</span></div><details style="margin-top:10px"><summary style="cursor:pointer;font-size:14px;min-height:32px">Show all ${its.length}</summary><ul style="margin-top:8px">${its.map(a=>`<li><i class="dot d-${a.k}"></i><span>${esc(a.l)} <small>· ${esc(a.pg)}</small></span></li>`).join('')}</ul></details></div>`}).join('');
+}
+for(const [id,set] of [['#fk',v=>fk=v],['#fp',v=>fp=v]]){
+ $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+}
+function hot(idv){document.querySelectorAll('.hot').forEach(e=>e.classList.remove('hot'));if(idv)document.querySelectorAll(`[data-id="${idv}"]`).forEach(e=>e.classList.add('hot'))}
+$('#pages').addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)hot(t.dataset.id)});
+$('#pages').addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.closest('.it');if(t)hot(t.dataset.id)}});
+$('#pages').addEventListener('mouseover',e=>{const t=e.target.closest('[data-id]');if(t)hot(t.dataset.id)});
+addEventListener('claude:export',e=>e.detail.setRows('#inv',ALL.map(a=>({Item:a.l,Kind:KN[a.k],Page:a.pg,Phase:a.ph,Backend:a.svc}))));
+render();
+}
+</script>
+</body>
+</html>

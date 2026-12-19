@@ -1,0 +1,32 @@
+StudyCompass Proprietary License
+
+Copyright (c) 2026 StudyCompass. All rights reserved.
+
+This repository and everything in it (the "Software"), including source code,
+designs, text, images and documentation, is the confidential and proprietary
+property of StudyCompass and its founders.
+
+You may view the Software on GitHub and run it locally for the sole purpose of
+evaluating StudyCompass, for example as a prospective investor, partner,
+pilot institution or team member.
+
+You may not, without prior written permission from StudyCompass:
+
+  1. copy, modify, merge, publish, distribute, sublicense or sell the Software
+     or any part of it;
+  2. host or deploy the Software, or a derivative of it, for use by others;
+  3. use the Software, its designs or its documentation to build a competing
+     product or service.
+
+Third-party components included in the Software remain under their own
+licenses, listed in THIRD-PARTY-NOTICES.md. Nothing in this license limits
+your rights under those licenses.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+For permission requests, contact the StudyCompass founders through the
+repository on GitHub.
