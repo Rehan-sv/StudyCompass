@@ -4,8 +4,8 @@ Use this when showing StudyCompass to investors, partners or pilot universities.
 
 ## Before the meeting
 
-- Open the [live demo](https://rehan-sv.github.io/studycompass/) in Chrome or Edge on a laptop with a graphics card, and let the cover finish loading once so it’s cached.
-- Open the [product demo](https://rehan-sv.github.io/studycompass/StudyCompass-prototype.html) in a second tab.
+- Open the [live demo](https://rehan-sv.github.io/StudyCompass/) in Chrome or Edge on a laptop with a graphics card, and let the cover finish loading once so it’s cached.
+- Open the [product demo](https://rehan-sv.github.io/StudyCompass/StudyCompass-prototype.html) in a second tab.
 - Turn the sound on and use the room speakers, or keep it muted if the room is noisy.
 - Close other tabs and turn on Do Not Disturb.
 - Have a backup: the screenshots in [`docs/images/`](images) or a screen recording.

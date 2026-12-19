@@ -7,8 +7,8 @@ Thanks for helping build StudyCompass. This guide is for the team and invited co
 You need [Node.js](https://nodejs.org) 20 or later (24 LTS recommended; see `.nvmrc`) and Git.
 
 ```bash
-git clone https://github.com/Rehan-sv/studycompass.git
-cd studycompass
+git clone https://github.com/Rehan-sv/StudyCompass.git
+cd StudyCompass
 npm install        # only needed to rebuild the cover and login
 npm run dev        # http://localhost:8080
 ```

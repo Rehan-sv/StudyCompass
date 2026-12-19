@@ -11,13 +11,13 @@
 </p>
 
 <p align="center">
-  <a href="https://rehan-sv.github.io/studycompass/"><img alt="Live demo" src="https://img.shields.io/badge/live_demo-open-d4ff3a?style=for-the-badge&labelColor=0e0e0d" /></a>
-  <a href="https://rehan-sv.github.io/studycompass/StudyCompass-prototype.html"><img alt="Product demo" src="https://img.shields.io/badge/product_demo-try_it-d4ff3a?style=for-the-badge&labelColor=0e0e0d" /></a>
+  <a href="https://rehan-sv.github.io/StudyCompass/"><img alt="Live demo" src="https://img.shields.io/badge/live_demo-open-d4ff3a?style=for-the-badge&labelColor=0e0e0d" /></a>
+  <a href="https://rehan-sv.github.io/StudyCompass/StudyCompass-prototype.html"><img alt="Product demo" src="https://img.shields.io/badge/product_demo-try_it-d4ff3a?style=for-the-badge&labelColor=0e0e0d" /></a>
   <a href="docs/PITCH.md"><img alt="Investor brief" src="https://img.shields.io/badge/investor_brief-read-f1f0ea?style=for-the-badge&labelColor=0e0e0d" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Rehan-sv/studycompass/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Rehan-sv/studycompass/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/Rehan-sv/StudyCompass/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Rehan-sv/StudyCompass/actions/workflows/ci.yml/badge.svg" /></a>
   <img alt="Status: pre-seed demo" src="https://img.shields.io/badge/status-pre--seed_demo-d4ff3a?labelColor=0e0e0d" />
   <img alt="Launch audience: ages 16 to 25" src="https://img.shields.io/badge/launch-ages_16–25-f1f0ea?labelColor=0e0e0d" />
   <a href="LICENSE"><img alt="License: proprietary" src="https://img.shields.io/badge/license-proprietary-f1f0ea?labelColor=0e0e0d" /></a>
@@ -38,7 +38,7 @@
 
 ## Try it in 30 seconds
 
-1. Open the **[live demo](https://rehan-sv.github.io/studycompass/)** and scroll through the five chapters. Sound is optional, but headphones help.
+1. Open the **[live demo](https://rehan-sv.github.io/StudyCompass/)** and scroll through the five chapters. Sound is optional, but headphones help.
 2. Press **Get started** at the end. The camera flies into the login portal.
 3. Log in with the demo account, or press **Fill in**:
 
@@ -47,7 +47,7 @@
    | `demo` | `Study@2026` |
 
 4. Explore Home, the Topic navigator, the Learning studio with its AI tutor, the Code playground and Challenges.
-5. Then open the **[interactive product demo](https://rehan-sv.github.io/studycompass/StudyCompass-prototype.html)** and press **Watch the 1-minute demo** to see the full learning loop play out on its own.
+5. Then open the **[interactive product demo](https://rehan-sv.github.io/StudyCompass/StudyCompass-prototype.html)** and press **Watch the 1-minute demo** to see the full learning loop play out on its own.
 
 > [!NOTE]
 > This is a front-end demo with sample data. The AI, accounts and code runner are not connected yet, and accounts are stored only in your browser. The [roadmap](#roadmap) and [build plan](docs/engineering/master-build-prompt.md) show how each piece becomes real.
@@ -123,7 +123,7 @@ None of these features is new on its own. AI tutors, cited answers, quizzes and 
 
 ### Breakthrough features
 
-Several of these already appear in the [product demo](https://rehan-sv.github.io/studycompass/StudyCompass-prototype.html) with sample data, and all are scheduled on the [roadmap](docs/ROADMAP.md#breakthrough-features).
+Several of these already appear in the [product demo](https://rehan-sv.github.io/StudyCompass/StudyCompass-prototype.html) with sample data, and all are scheduled on the [roadmap](docs/ROADMAP.md#breakthrough-features).
 
 | Feature | What it does | Evidence |
 | --- | --- | --- |
@@ -222,8 +222,8 @@ See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for diagrams.
 Every page is a single HTML file, so you can double-click `public/index.html`. For the full experience, including short links and the 404 page, run the local server. It needs Node.js 20 or later and installs nothing:
 
 ```bash
-git clone https://github.com/Rehan-sv/studycompass.git
-cd studycompass
+git clone https://github.com/Rehan-sv/StudyCompass.git
+cd StudyCompass
 npm run dev
 # open http://localhost:8080
 ```
@@ -241,8 +241,8 @@ npm run dev
 | Host | How |
 | --- | --- |
 | **GitHub Pages** (free) | Settings → Pages → Source: **GitHub Actions**. The included workflow publishes every push to `main`. |
-| **Vercel** | [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRehan-sv%2Fstudycompass) |
-| **Netlify** | [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Rehan-sv/studycompass) |
+| **Vercel** | [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRehan-sv%2FStudyCompass) |
+| **Netlify** | [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Rehan-sv/StudyCompass) |
 | **Cloudflare Pages** | Build command `node scripts/build-site.mjs`, output folder `dist` |
 
 Step-by-step instructions, custom domains and the GitHub profile setup are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
